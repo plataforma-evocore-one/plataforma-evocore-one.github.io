@@ -62,6 +62,7 @@ body.claro{--bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--card2:#eaf1f8;--line:#d5e
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tabs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--tx2);font-weight:600;font-size:13.5px}.tabs a.on{background:var(--ac);color:#04201d;border-color:var(--ac)}
 .doc{background:#fff;color:#111;border-radius:12px;padding:28px;max-width:800px}.doc table th,.doc table td{border-bottom:1px solid #ddd;color:#111}.doc h2{margin-top:0}
 @media print{body.pdoc *{visibility:hidden}body.pdoc .doc,body.pdoc .doc *{visibility:visible}body.pdoc .doc{position:absolute;left:0;top:0;width:100%;padding:0}}
+input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 @media(max-width:760px){nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}h1{font-size:23px}}
 @media print{header,nav,.btn,footer{display:none!important}body{background:#fff;color:#000}.card{background:#fff;color:#000}}
 </style>
@@ -135,9 +136,12 @@ function form(campos){ const o={}; campos.forEach(c => { const el = document.get
 /* ===== Navegação ===== */
 function menu(){ const r = location.hash.split('/')[1] || ''; $('#nav').innerHTML = NAV.map(([href,a,b]) => `<a href="${href}" class="${(href.split('/')[1]||'')===r?'on':''}">${a}<small>${b}</small></a>`).join(''); }
 function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos, catalogo:telaCatalogo, orcamentos:telaOrcamentos, orcamento:telaOrcamento, respostas:telaRespostas, campanhas:telaCampanhas, busca:telaBusca, agenda:telaAgenda, instalar:telaInstalar};
-  if (!D.empresa.nome && p[0] !== 'diagnostico' && p[0] !== 'produtos') return telaBoasVindas();
+  if (!D.empresa.nome && !p[0]) return telaBoasVindas();
+  if (!D.empresa.nome) setTimeout(() => { if (!$('#avisoNome')) $('#app').insertAdjacentHTML('afterbegin', '<div class="aviso" id="avisoNome">Você ainda não cadastrou o nome da empresa. <a href="#/">Cadastrar agora</a> — ele aparece nas mensagens e nos orçamentos.</div>'); }, 0);
   (T[p[0]] || telaInicio)(p[1]); window.scrollTo(0,0); }
 window.addEventListener('hashchange', rota);
+document.addEventListener('focusin', e => { const t = e.target; if (t.matches && t.matches('input[type=number], input[inputmode=decimal]') && t.value) { try { t.select(); } catch(_){} t._sel = true; } });
+document.addEventListener('mouseup', e => { const t = e.target; if (t && t._sel) { e.preventDefault(); t._sel = false; } });
 
 /* ===== Boas-vindas (onboarding) ===== */
 function telaBoasVindas(){ $('#app').innerHTML = `
@@ -268,7 +272,7 @@ function editFin(id, clienteId, tipo){ const f = D.financeiro.find(x=>x.id===id)
 
 /* ===== Team: funcionários digitais (por regras, sem IA paga) ===== */
 function resumoIA(){ const c = calc(); return `Sou dono(a) da empresa "${D.empresa.nome}" (${D.empresa.segmento}). Números de hoje: ${D.clientes.length} clientes; ${c.abertas.length} vendas em negociação somando ${brl(c.funilValor)}; ${c.paradas.length} vendas paradas há 7 dias ou mais; ${c.recVencido.length} cobranças vencidas somando ${brl(c.recVencido.reduce((s,f)=>s+Number(f.valor),0))}; a receber ${brl(c.aReceber)}; a pagar ${brl(c.aPagar)}; saldo realizado ${brl(c.saldo)}; ${c.inativos.length} clientes sem comprar há 60 dias. Vendas ganhas: ${D.oportunidades.filter(o=>o.etapa==='Ganho').length}; perdidas: ${D.oportunidades.filter(o=>o.etapa==='Perdido').length}. Com base só nesses números, me diga em passos simples: 1) as 3 prioridades desta semana; 2) onde estou perdendo dinheiro; 3) uma ação para vender mais. Não invente dados que não estão aqui.`; }
-function telaEquipe(){ const c = calc(), E = D.empresa.nome;
+function telaEquipe(){ const c = calc(), E = D.empresa.nome || 'nossa empresa';
  const bloco = (sig, nome, papel, itens, vazio) => `<div class="card agent"><div class="who"><div class="av">${sig}</div><div><h3 style="margin:0">${nome}</h3><span class="muted">${papel}</span></div></div><div style="margin-top:8px">${itens.length?itens.join(''):`<p class="muted">${vazio}</p>`}</div></div>`;
  const acao = (txt, tel, msg, cid, extra='') => `<div class="item"><span>${txt}</span><span class="row">${tel?`<a class="btn sm pri" target="_blank" rel="noopener" data-log="${cid||''}" data-msg="${h(msg)}" href="${zap(tel,msg)}">Enviar no WhatsApp</a>`:'<span class="muted">sem telefone</span>'}${extra}</span></div>`;
  const vend = c.paradas.map(o => { const k = cli(o.clienteId)||{}; return acao(`<b>${h(o.titulo)}</b> · ${h(k.nome||'sem cliente')} · ${dias(o.atualizado.slice(0,10))} dias parada`, k.tel, `Olá, ${(k.nome||'').split(' ')[0]}! Tudo bem? Aqui é da ${E}. Passando para saber se ficou alguma dúvida sobre "${o.titulo}". Posso te ajudar a fechar?`, o.clienteId); });
@@ -309,8 +313,9 @@ function telaRelatorios(){ const c = calc(); const porEtapa = etapasVisiveis().m
 /* ===== Help: diagnóstico ===== */
 function telaDiagnostico(){ const P = [['func','Quantas pessoas trabalham na empresa?',3],['atend','Horas por dia gastas respondendo clientes',2],['prop','Propostas ou orçamentos enviados por semana',10],['semRetorno','Desses, quantos ficam sem acompanhamento',4],['cobr','Cobranças feitas por mês',15],['adm','Horas por semana em tarefas administrativas',8],['hora','Quanto vale 1 hora de trabalho (R$)',30],['ticket','Valor médio de uma venda (R$)',300]];
  $('#app').innerHTML = `<h1>Onde minha empresa está perdendo tempo e dinheiro?</h1><p class="sub">EvoCore Help · responda com números aproximados. O resultado é uma estimativa, não uma garantia.</p>
- <div class="grid g2"><div class="card">${P.map(([k,q,v])=>`<label>${q}</label><input type="number" min="0" id="d_${k}" value="${v}">`).join('')}<button class="btn pri" id="calc" style="margin-top:12px">Calcular</button></div><div class="card" id="res"><p class="muted">Preencha e clique em Calcular.</p></div></div>`;
- $('#calc').onclick = () => { const v = k => Number($('#d_'+k).value)||0;
+ <div class="grid g2"><div class="card">${P.map(([k,q,v])=>`<label for="d_${k}">${q}</label><input type="text" inputmode="decimal" autocomplete="off" id="d_${k}" placeholder="Digite aqui (ex.: ${v})">`).join('')}<button class="btn pri" id="calc" style="margin-top:12px">Calcular</button></div><div class="card" id="res"><p class="muted">Preencha e clique em Calcular.</p></div></div>`;
+ $('#calc').onclick = () => { const v = k => Number(String($('#d_'+k).value).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''))||0;
+  if (P.every(([k]) => !$('#d_'+k).value.trim())) { $('#res').innerHTML = '<p class="muted">Digite pelo menos alguns números para calcular.</p>'; return; }
   const hAtend = v('atend')*22*0.3, hAdm = v('adm')*4.3*0.4, hCobr = v('cobr')*0.25, horas = Math.round(hAtend+hAdm+hCobr);
   const vendas = Math.round(v('semRetorno')*4.3*0.1), valorVendas = vendas*v('ticket');
   $('#res').innerHTML = `<h3>Seu diagnóstico</h3>
