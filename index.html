@@ -73,7 +73,7 @@ input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-outer-s
 <nav id="nav"></nav>
 </div></header>
 <main id="app"></main>
-<footer>© 2026 EvoCore One · João Daniel F. Moura · Todos os direitos reservados · <a href="https://github.com/joaodanielferrazmoura-oss/evocore-one/blob/main/LICENSE.md" target="_blank" rel="noopener">Licença Provisória</a> · Seus dados ficam só neste aparelho.</footer>
+<footer>© 2026 EvoCore One · João Daniel F. Moura · Todos os direitos reservados · <a href="#/site">Conheça</a> · <a href="#/ajuda">Ajuda</a> · <a href="#/termos">Termos de uso</a> · <a href="#/privacidade">Privacidade</a> · <a href="https://github.com/joaodanielferrazmoura-oss/evocore-one/blob/main/LICENSE.md" target="_blank" rel="noopener">Licença Provisória</a> · Seus dados ficam só neste aparelho.</footer>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -91,7 +91,7 @@ const PRODUTOS = [
  {id:'link', nome:'EvoCore Link', pt:'Integrações', frase:'WhatsApp por link, backup e importação de planilhas.', rota:'#/config'},
  {id:'help', nome:'EvoCore Help', pt:'Atendimento e suporte', frase:'Diagnóstico da empresa e ajuda de uso.', rota:'#/diagnostico'}
 ];
-const NAV = [['#/','Início','Painel'],['#/clientes','Pulse','Clientes'],['#/funil','Funil','Vendas'],['#/equipe','Team','Funcionários digitais'],['#/tarefas','Flow','Tarefas e agenda'],['#/financeiro','Money','Financeiro'],['#/relatorios','Vision','Relatórios'],['#/diagnostico','Help','Diagnóstico'],['#/config','Link','Dados e backup']];
+const NAV = [['#/','Início','Painel'],['#/clientes','Pulse','Clientes'],['#/funil','Funil','Vendas'],['#/equipe','Team','Funcionários digitais'],['#/tarefas','Flow','Tarefas e agenda'],['#/financeiro','Money','Financeiro'],['#/relatorios','Vision','Relatórios'],['#/escala','5x2','Nova jornada'],['#/diagnostico','Help','Diagnóstico'],['#/config','Link','Dados e backup']];
 const MODELOS = {
  'Oficina':{etapas:['Orçamento pedido','Orçamento enviado','Aprovado','Em serviço'],campos:['Placa','Modelo do veículo','Quilometragem']},
  'Clínica ou consultório':{etapas:['Primeiro contato','Consulta agendada','Tratamento proposto','Em tratamento'],campos:['Data de nascimento','Convênio']},
@@ -135,9 +135,9 @@ function form(campos){ const o={}; campos.forEach(c => { const el = document.get
 
 /* ===== Navegação ===== */
 function menu(){ const r = location.hash.split('/')[1] || ''; $('#nav').innerHTML = NAV.map(([href,a,b]) => `<a href="${href}" class="${(href.split('/')[1]||'')===r?'on':''}">${a}<small>${b}</small></a>`).join(''); }
-function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos, catalogo:telaCatalogo, orcamentos:telaOrcamentos, orcamento:telaOrcamento, respostas:telaRespostas, campanhas:telaCampanhas, busca:telaBusca, agenda:telaAgenda, instalar:telaInstalar};
+function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos, catalogo:telaCatalogo, orcamentos:telaOrcamentos, orcamento:telaOrcamento, respostas:telaRespostas, campanhas:telaCampanhas, busca:telaBusca, agenda:telaAgenda, instalar:telaInstalar, site:telaSite, ajuda:telaAjuda, escala:telaEscala, termos:telaTermos, privacidade:telaPrivacidade};
   if (!D.empresa.nome && !p[0]) return telaBoasVindas();
-  if (!D.empresa.nome) setTimeout(() => { if (!$('#avisoNome')) $('#app').insertAdjacentHTML('afterbegin', '<div class="aviso" id="avisoNome">Você ainda não cadastrou o nome da empresa. <a href="#/">Cadastrar agora</a> — ele aparece nas mensagens e nos orçamentos.</div>'); }, 0);
+  if (!D.empresa.nome && !['site','ajuda','termos','privacidade','diagnostico','instalar'].includes(p[0])) setTimeout(() => { if (!$('#avisoNome')) $('#app').insertAdjacentHTML('afterbegin', '<div class="aviso" id="avisoNome">Você ainda não cadastrou o nome da empresa. <a href="#/">Cadastrar agora</a> — ele aparece nas mensagens e nos orçamentos.</div>'); }, 0);
   (T[p[0]] || telaInicio)(p[1]); window.scrollTo(0,0); }
 window.addEventListener('hashchange', rota);
 document.addEventListener('focusin', e => { const t = e.target; if (t.matches && t.matches('input[type=number], input[inputmode=decimal]') && t.value) { try { t.select(); } catch(_){} t._sel = true; } });
@@ -149,7 +149,7 @@ function telaBoasVindas(){ $('#app').innerHTML = `
  <div class="grid g2"><div class="card"><h3>Comece em 30 segundos</h3>
  <label>Nome da sua empresa</label><input id="f_nome" placeholder="Ex.: Oficina do Zé">
  <label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option>${s}</option>`).join('')}</select>
- <div class="row" style="margin-top:14px"><button class="btn pri" id="bvOk">Começar</button><a class="btn" href="#/diagnostico">Antes, fazer o diagnóstico</a></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" id="bvOk">Começar</button><a class="btn" href="#/diagnostico">Antes, fazer o diagnóstico</a><a class="btn" href="#/site">Conhecer a plataforma</a></div></div>
  <div class="card"><h3>O que tem dentro</h3>${PRODUTOS.map(p=>`<p style="margin:6px 0"><b>${p.nome}</b> — <span style="color:var(--ac2)">${p.pt}</span><br><span class="muted">${p.frase}</span></p>`).join('')}</div></div>`;
  $('#bvOk').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome da empresa'); D.empresa = Object.assign(D.empresa||{}, f); if (!D.respostas.length) D.respostas = respostasPadrao(f.nome, f.segmento); salvar(); location.hash = '#/'; rota(); }; }
 
@@ -179,7 +179,7 @@ function telaInicio(){ const c = calc(); const pend = c.paradas.length + c.recVe
   <div class="kpi"><div class="v">${brl(c.saldo)}</div><div class="l">Saldo (recebido − pago)</div></div></div>
  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Sua equipe digital encontrou ${pend} ${pend===1?'pendência':'pendências'}</h3><a class="btn pri" href="#/equipe">Ver o que fazer</a></div>
  <p class="muted" style="margin:8px 0 0">${c.paradas.length} vendas paradas · ${c.recVencido.length} cobranças vencidas · ${c.tarefasHoje.length} tarefas para hoje · ${c.inativos.length} clientes sem comprar há 60 dias</p></div>
- ${painelHoje()}${metaBox()}<div class="row" style="margin-bottom:10px"><input id="bg" placeholder="Buscar em clientes, produtos, orçamentos e vendas" style="flex:1;min-width:220px"><button class="btn" id="bgo">Buscar</button></div><div class="row"><button class="btn" id="nCli">+ Cliente</button><a class="btn" href="#/orcamento/novo">+ Orçamento</a><button class="btn" id="nOp">+ Venda no funil</button><button class="btn" id="nTar">+ Tarefa</button><button class="btn" id="nFin">+ Conta</button></div>
+ ${hoje() < '2027-12-17' ? `<div class="card" style="border-color:var(--yel)"><div class="row" style="justify-content:space-between"><span><b>Nova jornada de trabalho (escala 5x2)</b><br><span class="muted">Veja quanto a mudança custa para a sua empresa e qual saída perde menos.</span></span><a class="btn pri" href="#/escala">Planejar agora</a></div></div>` : ''}${painelHoje()}${metaBox()}<div class="row" style="margin-bottom:10px"><input id="bg" placeholder="Buscar em clientes, produtos, orçamentos e vendas" style="flex:1;min-width:220px"><button class="btn" id="bgo">Buscar</button></div><div class="row"><button class="btn" id="nCli">+ Cliente</button><a class="btn" href="#/orcamento/novo">+ Orçamento</a><button class="btn" id="nOp">+ Venda no funil</button><button class="btn" id="nTar">+ Tarefa</button><button class="btn" id="nFin">+ Conta</button></div>
  <p><a class="btn" href="#/instalar">📲 Instalar no celular</a></p><h2>Produtos da EvoCore One</h2><div class="grid g3">${PRODUTOS.map(p=>`<a class="card prod" href="${p.rota}"><b>${p.nome}</b><div class="pt">${p.pt}</div><div class="muted">${p.frase}</div></a>`).join('')}</div>`;
  $('#nCli').onclick = () => editCliente(); $('#nOp').onclick = () => editOp(); $('#nTar').onclick = () => editTarefa(); $('#nFin').onclick = () => editFin();
  const ir = () => { const q = $('#bg').value.trim(); if (q) location.hash = '#/busca/' + encodeURIComponent(q); }; $('#bgo').onclick = ir; $('#bg').onkeydown = e => { if (e.key==='Enter') ir(); }; ligaMeta(); }
@@ -335,7 +335,7 @@ function telaConfig(){ $('#app').innerHTML = `<h1>EvoCore Link</h1><p class="sub
  <div class="card"><h3>WhatsApp</h3><p>Funciona por link oficial do WhatsApp (wa.me): a mensagem abre pronta e você envia. <span class="st ok">Funcionando</span></p><p class="muted">Envio automático e caixa de entrada compartilhada exigem a API oficial da Meta, empresa verificada e servidor. <span class="st pl">Planejado</span></p></div>
  <div class="card"><h3>Privacidade (LGPD)</h3><p class="muted">Nada é enviado para servidor. Você pode apagar tudo a qualquer momento.</p><button class="btn dng" id="zerar">Apagar todos os dados deste aparelho</button></div>
  <div class="card"><h3>Situação das funcionalidades</h3><div id="stat"></div></div></div>`;
- const S = [['Clientes, histórico e etiquetas','ok'],['Funil de vendas e motivos de perda','ok'],['Tarefas, agenda e repetição','ok'],['Contas a receber e a pagar','ok'],['Funcionários digitais por regras','ok'],['Relatórios e diagnóstico','ok'],['Backup e importação CSV','ok'],['Gerente digital com IA (pela sua conta)','ok'],['Produtos, serviços e orçamentos em PDF','ok'],['Respostas rápidas e campanhas por etiqueta','ok'],['Metas de vendas e busca geral','ok'],['Tema claro e escuro','ok'],['Calendário, painel do dia e metas','ok'],['Funil e campos por segmento','ok'],['Exportar para Excel e importar produtos','ok'],['Instalar no celular','ok'],['Login com várias pessoas e aparelhos','pl'],['Atendimento automático com IA no WhatsApp','pl'],['Cobrança de assinaturas','pl']];
+ const S = [['Clientes, histórico e etiquetas','ok'],['Funil de vendas e motivos de perda','ok'],['Tarefas, agenda e repetição','ok'],['Contas a receber e a pagar','ok'],['Funcionários digitais por regras','ok'],['Relatórios e diagnóstico','ok'],['Backup e importação CSV','ok'],['Gerente digital com IA (pela sua conta)','ok'],['Produtos, serviços e orçamentos em PDF','ok'],['Respostas rápidas e campanhas por etiqueta','ok'],['Metas de vendas e busca geral','ok'],['Tema claro e escuro','ok'],['Calendário, painel do dia e metas','ok'],['Funil e campos por segmento','ok'],['Exportar para Excel e importar produtos','ok'],['Instalar no celular','ok'],['Planejador da escala 5x2','ok'],['Login com várias pessoas e aparelhos','pl'],['Atendimento automático com IA no WhatsApp','pl'],['Cobrança de assinaturas','pl']];
  $('#stat').innerHTML = S.map(([n,s])=>`<div class="item"><span>${n}</span><span class="st ${s}">${s==='ok'?'Funcionando':'Planejado (exige servidor)'}</span></div>`).join('');
  $('#svEmp').onclick = () => { const f = form(['nome','segmento','tel','doc']); if (!f.nome) return toast('Escreva o nome'); D.empresa = f; D.config = Object.assign(D.config||{}, {tema:$('#f_tema').value}); salvar(); aplicaTema(); toast('Salvo'); };
  $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'})); a.download = 'evocore-backup-'+hoje()+'.json'; a.click(); };
@@ -525,6 +525,126 @@ function telaInstalar(){ const ja = matchMedia('(display-mode: standalone)').mat
  <div class="aviso">Os dados ficam no aparelho onde foram digitados. O celular e o computador têm dados separados; use o backup em "Link" para levar de um para o outro.</div>`;
  const b = $('#inst'); if (b) b.onclick = async () => { if (!PEDIDO) return; PEDIDO.prompt(); try { await PEDIDO.userChoice; } catch(e){} PEDIDO = null; b.hidden = true; }; }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ===== Site institucional ===== */
+const CONTATO_WHATSAPP = ''; // número do dono com DDD, só dígitos. Vazio = botão de contato escondido.
+function telaSite(){ const passos = [['1','Cadastre sua empresa','Nome e segmento. O funil e os campos já vêm prontos para o seu tipo de negócio.'],['2','Coloque clientes e vendas','Digite ou importe da planilha do Excel. Cada cliente ganha uma linha do tempo.'],['3','Siga a equipe digital','Todo dia ela mostra o que fazer: vendas paradas, cobranças e clientes sumidos, com a mensagem pronta.']];
+ const seg = ['Oficinas','Clínicas e consultórios','Imobiliárias','Comércio e varejo','Prestadores de serviços','Distribuidoras','Manutenção','Serviços recorrentes','Pequenas indústrias'];
+ const faq = [['É grátis mesmo?','Sim. A versão atual é gratuita e funciona no navegador, sem cadastro de cartão.'],['Preciso instalar alguma coisa?','Não. Abre no navegador do computador ou do celular. Se quiser, dá para colocar o ícone na tela do celular.'],['Onde ficam meus dados?','Só no aparelho onde você digitou. Nada é enviado para servidor. Por isso é importante baixar o backup toda semana.'],['A equipe digital envia mensagens sozinha?','Não. Ela prepara a mensagem e abre no seu WhatsApp; você revisa e envia. Assim você não corre risco de bloqueio do número.'],['Funciona com várias pessoas da empresa?','Ainda não. O acesso com login para várias pessoas está planejado e exige servidor.'],['A plataforma garante mais vendas?','Não. Ela organiza o trabalho e mostra oportunidades. O resultado depende do uso e do seu negócio.']];
+ $('#app').innerHTML = `<div class="logo-full"><img src="${LOGO_FULL}" alt="EvoCore One"></div>
+ <div style="text-align:center;max-width:760px;margin:0 auto 18px"><h1 style="font-size:32px">Sua empresa evolui. Sua inteligência trabalha.</h1><p class="sub">Clientes, vendas, finanças, tarefas e uma equipe de funcionários digitais num só lugar. Feito para o empresário brasileiro, em português simples.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#/">Começar grátis</a><a class="btn" href="#/diagnostico">Fazer o diagnóstico da empresa</a></div></div>
+ <h2>Como funciona</h2><div class="grid g3">${passos.map(([n,t,d])=>`<div class="card"><div class="kpi" style="padding:0;border:0;background:none"><div class="v" style="color:var(--ac2)">${n}</div></div><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}</div>
+ <h2>Os produtos</h2><div class="grid g3">${PRODUTOS.map(p=>`<div class="card"><b>${p.nome}</b><div style="color:var(--ac2);font-weight:700;font-size:13px">${p.pt}</div><div class="muted">${p.frase}</div></div>`).join('')}</div>
+ <h2>Para quem é</h2><div class="card">${seg.map(x=>`<span class="tag" style="font-size:13.5px;padding:4px 12px">${x}</span>`).join(' ')}</div>
+ <h2>Planos</h2><div class="grid g2"><div class="card" style="border-color:var(--ac)"><h3>Grátis <span class="st ok">Disponível</span></h3><p class="muted">Tudo o que está no app hoje: clientes, funil, orçamentos, financeiro, tarefas, relatórios, equipe digital por regras, backup e exportação.</p><a class="btn pri" href="#/">Começar agora</a></div>
+ <div class="card"><h3>Profissional <span class="st pl">Em planejamento</span></h3><p class="muted">Login para a equipe, dados em vários aparelhos, WhatsApp oficial com atendimento automático e IA própria. Preço ainda não definido.</p>${CONTATO_WHATSAPP?`<a class="btn" target="_blank" rel="noopener" href="${zap(CONTATO_WHATSAPP,'Olá! Quero ser avisado quando o plano Profissional da EvoCore One estiver disponível.')}">Quero ser avisado</a>`:''}</div></div>
+ <h2>Perguntas frequentes</h2><div class="card">${faq.map(([q,a])=>`<p style="margin:8px 0"><b>${q}</b><br><span class="muted">${a}</span></p>`).join('')}</div>
+ ${CONTATO_WHATSAPP?`<h2>Contato</h2><div class="card"><a class="btn pri" target="_blank" rel="noopener" href="${zap(CONTATO_WHATSAPP,'Olá! Vim pelo site da EvoCore One.')}">Falar no WhatsApp</a></div>`:''}`; }
+
+/* ===== Central de ajuda ===== */
+function telaAjuda(){ const T = [
+ ['Primeiros passos','Cadastre o nome e o segmento da empresa no Início. Depois cadastre clientes em Pulse, ou importe uma planilha em Link.'],
+ ['Clientes (EvoCore Pulse)','Clique em "+ Novo cliente". Marque "Aceita receber mensagens de marketing" só se a pessoa autorizou (LGPD). Na ficha do cliente, registre ligações e conversas na linha do tempo.'],
+ ['Funil de vendas','Cada venda passa pelas etapas do funil. Clique numa venda para mudar a etapa. Se perder, escreva o motivo: ele aparece nos relatórios.'],
+ ['Orçamentos','Em Pulse, aba Orçamentos. Adicione itens do catálogo ou linhas em branco, imprima em PDF ou envie pelo WhatsApp. Quando o cliente aprovar, clique em "Cliente aprovou" e a venda é registrada.'],
+ ['Funcionários digitais (EvoCore Team)','Abra Team todos os dias. O vendedor, o financeiro, o pós-venda e a secretária mostram o que precisa de atenção, com a mensagem pronta. Você confere e envia.'],
+ ['Tarefas e calendário (EvoCore Flow)','Crie tarefas com data e hora. Use "Repetir" para lembretes semanais ou mensais. Veja o mês inteiro em "Ver calendário do mês".'],
+ ['Financeiro (EvoCore Money)','Registre contas a receber e a pagar com vencimento. Clique em "Marcar pago" quando o dinheiro entrar ou sair. O saldo considera só o que foi pago.'],
+ ['Relatórios (EvoCore Vision)','Mostram taxa de fechamento, funil por etapa, recebido x pago e motivos de perda. Dá para imprimir ou salvar em PDF.'],
+ ['Backup e troca de aparelho','Os dados ficam só neste aparelho. Em Link, clique em "Baixar backup" toda semana. Para usar em outro aparelho, abra o app lá e clique em "Restaurar backup".'],
+ ['Instalar no celular','No Início, clique em "Instalar no celular" e siga o passo a passo para Android ou iPhone.']];
+ $('#app').innerHTML = `<h1>Central de ajuda</h1><p class="sub">EvoCore Help · Atendimento e suporte. Como usar cada parte da plataforma.</p>${T.map(([t,d])=>`<details class="card"><summary style="cursor:pointer;font-weight:700">${t}</summary><p style="margin:10px 0 0">${d}</p></details>`).join('')}`; }
+
+/* ===== Termos de uso e privacidade ===== */
+function telaTermos(){ $('#app').innerHTML = `<h1>Termos de uso</h1><p class="sub">Versão provisória de 09/12/2026</p><div class="card">
+ <p><b>1. O que é.</b> A EvoCore One é uma plataforma gratuita de organização empresarial criada por João Daniel F. Moura, que funciona no navegador.</p>
+ <p><b>2. Uso permitido.</b> Você pode usar a plataforma para organizar a sua própria empresa. O código, o nome e a identidade visual são protegidos pela Licença Provisória EvoCore One e não podem ser copiados ou revendidos sem autorização.</p>
+ <p><b>3. Seus dados.</b> Tudo o que você digita fica salvo só no seu aparelho. Você é responsável por fazer backup e por ter autorização dos seus clientes para guardar os dados deles e enviar mensagens a eles.</p>
+ <p><b>4. Sem garantia de resultado.</b> A plataforma organiza informações e sugere ações. Ela não garante vendas, economia ou recebimentos, e não substitui contador, advogado ou sistema fiscal.</p>
+ <p><b>5. Mensagens.</b> As mensagens são abertas no seu WhatsApp e enviadas por você. Respeite as regras do WhatsApp e o pedido de quem não quer receber mensagens.</p>
+ <p><b>6. Mudanças.</b> Estes termos podem ser atualizados. A versão em vigor fica sempre nesta página.</p></div>`; }
+function telaPrivacidade(){ $('#app').innerHTML = `<h1>Política de privacidade</h1><p class="sub">Versão provisória de 09/12/2026 · LGPD (Lei 13.709/2018)</p><div class="card">
+ <p><b>Quais dados a plataforma guarda.</b> Os que você digitar: dados da empresa, clientes, vendas, tarefas e finanças.</p>
+ <p><b>Onde ficam.</b> Somente no armazenamento do navegador do seu aparelho. O autor da plataforma não recebe nem vê esses dados.</p>
+ <p><b>O que é enviado para fora.</b> Nada, a não ser quando você mesmo clica: o WhatsApp recebe a mensagem que você abrir, e o Claude recebe o resumo de números do Gerente digital, sem nomes de clientes. O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, conforme a política do GitHub.</p>
+ <p><b>Seus direitos.</b> Você pode exportar seus dados (Link → Exportar para Excel ou Baixar backup) e apagar tudo a qualquer momento (Link → Apagar todos os dados).</p>
+ <p><b>Dados dos seus clientes.</b> Você é o controlador desses dados. Guarde só o necessário e envie marketing apenas para quem autorizou.</p></div>`; }
+
+/* ===== Planejador da escala 5x2 (EC 141/2026) ===== */
+const ESC_PAD = {func:5, salario:2000, custoTotal:0, horasAtuais:44, diasAbertos:6, horasDia:9, simultaneos:3, metaAuto:0};
+function telaEscala(){ const E = Object.assign({}, ESC_PAD, D.escala||{});
+ const campo = (k, l, dica) => `<label for="e_${k}">${l}</label><input type="text" inputmode="decimal" id="e_${k}" value="${E[k]||''}" placeholder="${dica||''}">`;
+ $('#app').innerHTML = `<h1>Nova jornada: escala 5x2</h1><p class="sub">Planejador para o empresário decidir com a menor perda possível. Informação geral, não é consultoria jurídica: confirme com seu contador e com a convenção coletiva do seu setor.</p>
+ <div class="card"><h3>O que mudou na lei</h3>
+ <p style="margin:4px 0">A <b>Emenda Constitucional 141/2026</b> foi promulgada em <b>16/10/2026</b>. Ela acaba com a escala 6x1 e garante <b>2 dias de descanso remunerado por semana</b>, sem redução de salário.</p>
+ <div class="grid g3" style="margin-top:8px"><div class="item" style="border:0"><span>Até 16/10/2026</span><b>44 h por semana</b></div><div class="item" style="border:0"><span>A partir de dezembro de 2026</span><b>Escala 5x2 e 42 h</b></div><div class="item" style="border:0"><span>A partir de 16/12/2027</span><b>40 h por semana</b></div></div>
+ <p class="muted" style="margin:6px 0 0">Limite de 8 horas por dia. Convenção ou acordo coletivo pode, em caráter excepcional, criar regime compensatório diferente do 5x2. Fontes: Agência Senado, Folha de Pernambuco, Correio da Manhã (outubro de 2026).</p></div>
+ <div class="grid g2"><div class="card"><h3>1. Sua operação hoje</h3>
+ ${campo('func','Quantos funcionários CLT trabalham na operação','ex.: 5')}
+ ${campo('salario','Salário médio mensal de cada um (R$)','ex.: 2000')}
+ ${campo('custoTotal','Custo total mensal de 1 funcionário, com encargos (R$) — opcional','Seu contador informa. Vazio = só o salário')}
+ ${campo('horasAtuais','Horas por semana que cada um trabalha hoje','ex.: 44')}
+ ${campo('diasAbertos','Dias por semana que a empresa funciona','ex.: 6')}
+ ${campo('horasDia','Horas por dia que a empresa fica aberta','ex.: 9')}
+ ${campo('simultaneos','Quantas pessoas precisam trabalhar ao mesmo tempo','ex.: 3')}
+ ${campo('metaAuto','Horas por semana que você consegue economizar organizando processos (opcional)','ex.: 10 (use o Diagnóstico)')}
+ <button class="btn pri" id="eCalc" style="margin-top:12px">Calcular as saídas</button></div>
+ <div class="card" id="eRes"><p class="muted">Preencha e clique em Calcular as saídas.</p></div></div>
+ <div id="eEsc"></div>
+ <div class="card"><h3>Lista de providências</h3>${[
+  'Ler a convenção coletiva do seu sindicato: ela pode ter regras próprias de escala e compensação.',
+  'Conversar com o contador sobre folha, encargos e o novo valor da hora.',
+  'Montar a nova escala com 2 folgas por semana para cada pessoa (veja o gerador acima).',
+  'Atualizar o controle de ponto e os contratos ou aditivos, se for o caso.',
+  'Avisar a equipe com antecedência sobre a nova escala.',
+  'Revisar preços e horário de funcionamento com base no novo custo por hora.',
+  'Cortar tarefas repetitivas: use a equipe digital, as respostas rápidas e as tarefas com repetição da EvoCore.'].map((t,i)=>`<label class="ck" style="display:flex;gap:8px;font-weight:400;color:var(--tx)"><input type="checkbox" data-ck="${i}" style="width:auto" ${((D.escala||{}).ck||[]).includes(i)?'checked':''}> ${t}</label>`).join('')}</div>`;
+ document.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { D.escala = D.escala || {}; const L = new Set(D.escala.ck||[]); c.checked ? L.add(Number(c.dataset.ck)) : L.delete(Number(c.dataset.ck)); D.escala.ck = [...L]; salvar(); });
+ $('#eCalc').onclick = calcEscala; if (D.escala && D.escala.func) calcEscala(); }
+function calcEscala(){ const n = k => Number(String($('#e_'+k).value).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''))||0;
+ const E = {}; Object.keys(ESC_PAD).forEach(k => E[k] = n(k)); D.escala = Object.assign(D.escala||{}, E); salvar();
+ if (!E.func || !E.salario || !E.diasAbertos || !E.horasDia || !E.simultaneos) { $('#eRes').innerHTML = '<p class="muted">Preencha pelo menos funcionários, salário, dias, horas por dia e pessoas ao mesmo tempo.</p>'; return; }
+ const atual = E.horasAtuais || 44, custo1 = E.custoTotal || E.salario, sem = 4.33;
+ const precisa = E.diasAbertos * E.horasDia * E.simultaneos; // horas de trabalho por semana que a operação exige
+ const fase = (h, cinco) => { const hu = cinco ? Math.min(h, 40) : h, cap = E.func * hu, falta = Math.max(0, precisa - cap - E.metaAuto), hora = E.salario / (h * sem);
+   const extra = falta * sem * hora * 1.5, novas = Math.ceil(falta / hu), contratar = novas * custo1;
+   return {h, cap, falta, hora, extra, novas, contratar}; };
+ const F = [fase(atual, false), fase(42, true), fase(40, true)];
+ const ok = x => x.falta <= 0;
+ const horasDiaMax = h => (E.func * Math.min(h, 40) + E.metaAuto) / (E.diasAbertos * E.simultaneos);
+ const linha = x => `<tr><td><b>${x.h} h/semana</b></td><td>${Math.round(x.cap)} h</td><td style="color:${ok(x)?'var(--grn)':'var(--red)'}">${ok(x)?'Sobram '+Math.round(x.cap + E.metaAuto - precisa)+' h':'Faltam '+Math.round(x.falta)+' h'}</td><td>${brl(x.hora)}</td></tr>`;
+ const melhor = x => { if (ok(x)) return '<span class="st ok">Sem custo extra</span>'; const op = [['Hora extra', x.extra],['Contratar '+x.novas+' pessoa(s)', x.contratar]].sort((a,b)=>a[1]-b[1]); return `<b>${op[0][0]}</b>: ${brl(op[0][1])}/mês`; };
+ $('#eRes').innerHTML = `<h3>2. O que acontece com a sua operação</h3><p class="muted" style="margin-top:0">Sua empresa precisa de <b>${Math.round(precisa)} horas de trabalho por semana</b> (${E.diasAbertos} dias × ${E.horasDia} h × ${E.simultaneos} pessoas)${E.metaAuto?`, menos ${E.metaAuto} h que você organiza com processos`:''}.</p>
+ <div style="overflow-x:auto"><table><tr><th>Jornada</th><th>Horas que a equipe cobre</th><th>Resultado</th><th>Custo da hora</th></tr>${F.map(linha).join('')}</table></div>
+ <p class="muted">Atenção: na escala 5x2 com no máximo 8 horas por dia, cada pessoa trabalha até 40 horas por semana (5 × 8). Por isso o cálculo usa 40 h também na fase de 42 h; passar disso depende de acordo de compensação.</p><p class="muted">O salário não muda, mas cada hora fica mais cara: ${(Math.round((atual/42-1)*1000)/10).toLocaleString('pt-BR')}% a mais com 42 h e ${(Math.round((atual/40-1)*1000)/10).toLocaleString('pt-BR')}% a mais com 40 h.</p>
+ <h3>3. Saídas com o menor custo</h3>
+ <div style="overflow-x:auto"><table><tr><th></th><th>Com 42 h (dez/2026)</th><th>Com 40 h (dez/2027)</th></tr>
+ <tr><td>Pagar hora extra (adicional de 50%)</td><td>${ok(F[1])?'—':brl(F[1].extra)+'/mês'}</td><td>${ok(F[2])?'—':brl(F[2].extra)+'/mês'}</td></tr>
+ <tr><td>Contratar</td><td>${ok(F[1])?'—':F[1].novas+' pessoa(s): '+brl(F[1].contratar)+'/mês'}</td><td>${ok(F[2])?'—':F[2].novas+' pessoa(s): '+brl(F[2].contratar)+'/mês'}</td></tr>
+ <tr><td>Reduzir o horário de funcionamento para</td><td>${ok(F[1])?'—':(Math.floor(horasDiaMax(42)*10)/10).toLocaleString('pt-BR')+' h por dia'}</td><td>${ok(F[2])?'—':(Math.floor(horasDiaMax(40)*10)/10).toLocaleString('pt-BR')+' h por dia'}</td></tr>
+ <tr><td><b>Menor custo</b></td><td>${melhor(F[1])}</td><td>${melhor(F[2])}</td></tr></table></div>
+ <div class="aviso">Hora extra todo dia tem limite de 2 horas por dia e pode virar passivo trabalhista se for permanente. Contratar custa mais no começo, mas cobre o horário sem risco. Uma saída mista costuma perder menos: organizar processos, ajustar o horário nos períodos de pouco movimento e só então contratar. ${E.custoTotal?'':'Para comparar melhor, informe o custo total com encargos.'}</div>
+ <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent(`Tenho uma empresa (${D.empresa.segmento||'segmento não informado'}) com ${E.func} funcionários CLT, salário médio ${brl(E.salario)}, funcionando ${E.diasAbertos} dias por semana, ${E.horasDia} horas por dia, com ${E.simultaneos} pessoas ao mesmo tempo. Com a Emenda Constitucional 141/2026 (escala 5x2, 42 horas a partir de dezembro de 2026 e 40 horas a partir de dezembro de 2027, sem redução salarial), minha equipe cobre ${Math.round(F[1].cap)} horas com 42 h e ${Math.round(F[2].cap)} horas com 40 h, e eu preciso de ${Math.round(precisa)} horas por semana. Me ajude a montar um plano de transição com a menor perda possível, comparando hora extra, contratação, ajuste de horário e organização de processos. Avise o que eu preciso confirmar com o contador e com a convenção coletiva. Não invente regras.`)}">Pedir um plano ao Claude</a><button class="btn" onclick="print()">Imprimir</button></div>`;
+ gerarEscala(E); }
+function gerarEscala(E){ const dias = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], N = Math.max(1, Math.round(E.func)), abertos = Math.min(7, Math.max(1, Math.round(E.diasAbertos)));
+ // cada pessoa folga 2 dias seguidos; folgas espalhadas para manter cobertura nos dias abertos; dias fechados contam como folga
+ const fechados = dias.map((_,i) => i >= abertos);
+ const nomes = D.escala.nomes || [];
+ const linhas = []; for (let p=0; p<N; p++) { let folgas;
+  if (abertos <= 5) folgas = dias.map((_,i)=>i>=5);
+  else { const pares = []; for (let i=0;i<7;i++) pares.push([i,(i+1)%7]); const uteis = pares.filter(([a,b]) => !(fechados[a]&&fechados[b]));
+   const ini = abertos === 6 ? Math.floor(p * 6 / N) : Math.floor(p * 7 / N) % 7; let par = [ini, (ini+1)%7];
+   if (abertos === 6) par = ini === 5 ? [5,6] : [ini, 6]; // empresa fecha domingo: domingo + 1 dia
+   folgas = dias.map((_,i) => par.includes(i) || fechados[i]); }
+  linhas.push(folgas); }
+ const cobertura = dias.map((_,i) => linhas.filter(l => !l[i]).length); const precisaDia = E.horasDia * E.simultaneos, falhaDia = i => !fechados[i] && (cobertura[i] < E.simultaneos || cobertura[i] * 8 < precisaDia);
+ $('#eEsc').innerHTML = `<div class="card"><h3>4. Sugestão de escala 5x2 para ${N} pessoa(s)</h3><p class="muted">Cada pessoa tem 2 folgas por semana (F). Troque os nomes clicando neles. Ajuste com a sua realidade e com a convenção coletiva.</p>
+ <div style="overflow-x:auto"><table><tr><th>Funcionário</th>${dias.map((d,i)=>`<th style="text-align:center">${d}${fechados[i]?'<br><span class="muted">fechado</span>':''}</th>`).join('')}</tr>
+ ${linhas.map((l,p)=>`<tr><td><input data-nm="${p}" value="${h(nomes[p]||('Pessoa '+(p+1)))}" style="padding:4px 8px;min-width:110px"></td>${l.map((f,i)=>`<td style="text-align:center;font-weight:700;color:${f?'var(--yel)':'var(--grn)'}">${f?'F':'T'}</td>`).join('')}</tr>`).join('')}
+ <tr><td><b>Pessoas trabalhando</b></td>${cobertura.map((c,i)=>`<td style="text-align:center;font-weight:800;color:${fechados[i]?'var(--tx3)':falhaDia(i)?'var(--red)':'var(--grn)'}">${fechados[i]?'—':c}</td>`).join('')}</tr>
+ <tr><td><b>Horas cobertas / necessárias no dia</b></td>${cobertura.map((c,i)=>`<td style="text-align:center;font-size:12.5px;color:${fechados[i]?'var(--tx3)':falhaDia(i)?'var(--red)':'var(--grn)'}">${fechados[i]?'—':Math.min(c*8,precisaDia).toLocaleString('pt-BR')+' / '+precisaDia.toLocaleString('pt-BR')}</td>`).join('')}</tr></table></div>
+ ${dias.some((_,i)=>falhaDia(i))?`<div class="aviso">Em vermelho, os dias que ficam descobertos: faltam pessoas ou horas, já que cada turno vai até 8 horas e a empresa precisa de ${precisaDia.toLocaleString('pt-BR')} horas de trabalho por dia. Ali entram as saídas do quadro acima: hora extra, contratação ou horário reduzido.</div>`:'<div class="aviso">A escala cobre todos os dias abertos com a quantidade de pessoas necessária.</div>'}</div>`;
+ document.querySelectorAll('[data-nm]').forEach(i => i.onchange = () => { D.escala.nomes = D.escala.nomes || []; D.escala.nomes[i.dataset.nm] = i.value; salvar(); }); }
 
 function aplicaTema(){ document.body.classList.toggle('claro', (D.config||{}).tema === 'claro'); }
 aplicaTema();
