@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoCore One — Sua empresa evolui. Sua inteligência trabalha.</title>
+<meta name="description" content="EvoCore One: clientes, vendas, finanças, tarefas e funcionários digitais num só lugar. Grátis, funciona no navegador.">
+<meta name="theme-color" content="#0b1b2e">
+<meta property="og:title" content="EvoCore One — Sua empresa evolui. Sua inteligência trabalha.">
+<meta property="og:description" content="Clientes, vendas, finanças, tarefas e funcionários digitais num só lugar. Grátis.">
+<meta name="author" content="João Daniel F. Moura">
+<style>
+:root{--bg:#0b1b2e;--bg2:#102540;--card:#14304f;--card2:#1a3a5e;--line:#26496f;--tx:#eef4fb;--tx2:#a9bdd3;--tx3:#7f97b2;--ac:#14b8a6;--ac2:#5eead4;--red:#f87171;--yel:#fbbf24;--grn:#34d399;--r:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac2)}button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(11,27,46,.96);border-bottom:1px solid var(--line)}
+.hw{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);font-weight:800;font-size:20px}
+.logo i{width:30px;height:30px;border-radius:9px;background:radial-gradient(circle at 50% 50%,var(--ac2) 0 22%,transparent 23%),conic-gradient(var(--ac) 0 25%,#0e7490 0 50%,var(--ac) 0 75%,#0e7490 0);display:block}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--ac2)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:9px;font-size:13.5px;font-weight:600;line-height:1.2}
+nav a small{display:block;font-size:10.5px;font-weight:500;color:var(--tx3)}
+nav a:hover{background:var(--card)}nav a.on{background:var(--card2);color:var(--ac2)}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+footer{border-top:1px solid var(--line);color:var(--tx3);font-size:11px;text-align:center;padding:14px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:20px;margin:24px 0 10px}h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--tx2);margin:0 0 18px}.muted{color:var(--tx3);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;font-size:14px}
+.btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);color:#04201d;border-color:var(--ac)}.btn.sm{padding:4px 9px;font-size:12.5px}.btn.dng{color:#fecaca;border-color:#7f1d1d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--tx2);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 11px}
+textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}.kpi .v{font-size:26px;font-weight:800}.kpi .l{color:var(--tx2);font-size:13px}
+.prod{display:block;text-decoration:none;color:inherit}.prod:hover{border-color:var(--ac)}.prod b{font-size:17px}.prod .pt{color:var(--ac2);font-weight:700;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--tx2);font-size:12.5px}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;color:var(--tx2);margin:1px}
+.st{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}.st.ok{background:rgba(52,211,153,.15);color:var(--grn)}.st.at{background:rgba(251,191,36,.15);color:var(--yel)}.st.no{background:rgba(248,113,113,.15);color:var(--red)}.st.pl{background:rgba(148,163,184,.15);color:var(--tx2)}
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}.col h4{margin:2px 4px 8px;font-size:13px;color:var(--tx2);display:flex;justify-content:space-between}
+.op{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer;font-size:13.5px}.op:hover{border-color:var(--ac)}.op b{display:block}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0}.bar .t{flex:0 0 120px;font-size:13px}.bar .b{flex:1;height:12px;background:var(--bg2);border-radius:6px;overflow:hidden}.bar .b i{display:block;height:100%;background:var(--ac)}.bar .n{flex:0 0 110px;text-align:right;font-size:13px;font-weight:700}
+.agent{border-left:4px solid var(--ac)}.agent .who{display:flex;gap:10px;align-items:center}.agent .av{width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-weight:800;color:var(--ac2)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.item:last-child{border-bottom:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.on{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--grn);color:#052e1c;font-weight:800;padding:10px 16px;border-radius:10px;display:none;z-index:60}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{margin:0 0 10px;position:relative}.tl div:before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.empty{text-align:center;color:var(--tx3);padding:24px}
+.aviso{background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.35);border-radius:12px;padding:10px 14px;font-size:13px;color:#cdf5ef;margin:10px 0}
+@media(max-width:760px){nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}h1{font-size:23px}}
+@media print{header,nav,.btn,footer{display:none!important}body{background:#fff;color:#000}.card{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><div class="hw">
+<a class="logo" href="#/"><i></i><span>EvoCore One<small>Sua empresa evolui. Sua inteligência trabalha.</small></span></a>
+<nav id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<footer>© 2026 EvoCore One · João Daniel F. Moura · Todos os direitos reservados · <a href="https://github.com/joaodanielferrazmoura-oss/evocore-one/blob/main/LICENSE.md" target="_blank" rel="noopener">Licença Provisória</a> · Seus dados ficam só neste aparelho.</footer>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ===== Produtos: nome comercial + explicação em português ===== */
+const PRODUTOS = [
+ {id:'pulse', nome:'EvoCore Pulse', pt:'Clientes e vendas', frase:'Cadastro de clientes, histórico e funil de vendas.', rota:'#/clientes'},
+ {id:'team', nome:'EvoCore Team', pt:'Funcionários digitais', frase:'Assistentes que apontam o que fazer hoje e preparam as mensagens.', rota:'#/equipe'},
+ {id:'money', nome:'EvoCore Money', pt:'Gestão financeira', frase:'Contas a receber e a pagar, vencimentos e saldo.', rota:'#/financeiro'},
+ {id:'vision', nome:'EvoCore Vision', pt:'Relatórios e indicadores', frase:'Como estão as vendas, o funil e o caixa.', rota:'#/relatorios'},
+ {id:'flow', nome:'EvoCore Flow', pt:'Automações', frase:'Tarefas e lembretes que se repetem sozinhos.', rota:'#/tarefas'},
+ {id:'mind', nome:'EvoCore Mind', pt:'Inteligência artificial', frase:'Pergunte sobre sua empresa a uma IA, com seus números já prontos.', rota:'#/equipe'},
+ {id:'boost', nome:'EvoCore Boost', pt:'Marketing e crescimento', frase:'Recupere clientes parados com mensagens prontas.', rota:'#/equipe'},
+ {id:'link', nome:'EvoCore Link', pt:'Integrações', frase:'WhatsApp por link, backup e importação de planilhas.', rota:'#/config'},
+ {id:'help', nome:'EvoCore Help', pt:'Atendimento e suporte', frase:'Diagnóstico da empresa e ajuda de uso.', rota:'#/diagnostico'}
+];
+const NAV = [['#/','Início','Painel'],['#/clientes','Pulse','Clientes'],['#/funil','Funil','Vendas'],['#/equipe','Team','Funcionários digitais'],['#/tarefas','Flow','Tarefas e agenda'],['#/financeiro','Money','Financeiro'],['#/relatorios','Vision','Relatórios'],['#/diagnostico','Help','Diagnóstico'],['#/config','Link','Dados e backup']];
+const ETAPAS = ['Novo','Contato','Proposta','Negociação','Ganho','Perdido'];
+const SEGMENTOS = ['Comércio e varejo','Distribuidora','Clínica ou consultório','Oficina','Imobiliária','Prestador de serviços','Pequena indústria','Manutenção','Serviços recorrentes','Outro'];
+
+/* ===== Dados (só neste aparelho) ===== */
+const KEY = 'evocore_one_v1';
+const VAZIO = () => ({empresa:{nome:'',segmento:''},clientes:[],atividades:[],oportunidades:[],tarefas:[],financeiro:[]});
+let D = (()=>{ try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.clientes) return Object.assign(VAZIO(), x); } catch(e){} return VAZIO(); })();
+function salvar(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e){ toast('Não consegui salvar: memória do navegador cheia'); } }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const hoje = () => new Date().toISOString().slice(0,10);
+const dias = (a,b=hoje()) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const brl = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dtbr = d => d ? d.split('-').reverse().join('/') : '';
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const cli = id => D.clientes.find(c => c.id === id);
+const nomeCli = id => (cli(id) || {}).nome || '';
+function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>e.style.display='none',2200); }
+function modal(html){ $('#mbox').innerHTML = html; $('#modal').classList.add('on'); }
+function fechar(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fechar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+function logAtv(clienteId, texto, tipo='nota'){ if (!clienteId) return; D.atividades.push({id:uid(), clienteId, data:new Date().toISOString(), tipo, texto}); }
+function zap(tel, texto){ const n = String(tel||'').replace(/\D/g,''); const num = n && n.length <= 11 ? '55'+n : n; return 'https://wa.me/' + num + '?text=' + encodeURIComponent(texto); }
+function form(campos){ const o={}; campos.forEach(c => { const el = document.getElementById('f_'+c); o[c] = el ? el.value.trim() : ''; }); return o; }
+
+/* ===== Navegação ===== */
+function menu(){ const r = location.hash.split('/')[1] || ''; $('#nav').innerHTML = NAV.map(([href,a,b]) => `<a href="${href}" class="${(href.split('/')[1]||'')===r?'on':''}">${a}<small>${b}</small></a>`).join(''); }
+function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos};
+  if (!D.empresa.nome && p[0] !== 'diagnostico' && p[0] !== 'produtos') return telaBoasVindas();
+  (T[p[0]] || telaInicio)(p[1]); window.scrollTo(0,0); }
+window.addEventListener('hashchange', rota);
+
+/* ===== Boas-vindas (onboarding) ===== */
+function telaBoasVindas(){ $('#app').innerHTML = `
+ <h1>Bem-vindo à EvoCore One</h1><p class="sub">Uma plataforma para organizar clientes, vendas, finanças e tarefas. Grátis, funciona no navegador e seus dados ficam só neste aparelho.</p>
+ <div class="grid g2"><div class="card"><h3>Comece em 30 segundos</h3>
+ <label>Nome da sua empresa</label><input id="f_nome" placeholder="Ex.: Oficina do Zé">
+ <label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option>${s}</option>`).join('')}</select>
+ <div class="row" style="margin-top:14px"><button class="btn pri" id="bvOk">Começar</button><a class="btn" href="#/diagnostico">Antes, fazer o diagnóstico</a></div></div>
+ <div class="card"><h3>O que tem dentro</h3>${PRODUTOS.map(p=>`<p style="margin:6px 0"><b>${p.nome}</b> — <span style="color:var(--ac2)">${p.pt}</span><br><span class="muted">${p.frase}</span></p>`).join('')}</div></div>`;
+ $('#bvOk').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome da empresa'); D.empresa = f; salvar(); location.hash = '#/'; rota(); }; }
+
+/* ===== Indicadores comuns ===== */
+function calc(){ const t = hoje(); const abertas = D.oportunidades.filter(o => !['Ganho','Perdido'].includes(o.etapa));
+ const paradas = abertas.filter(o => dias(o.atualizado.slice(0,10)) >= 7);
+ const recVencido = D.financeiro.filter(f => f.tipo==='receber' && !f.pago && f.venc < t);
+ const recBreve = D.financeiro.filter(f => f.tipo==='receber' && !f.pago && f.venc >= t && dias(t, f.venc) <= 3);
+ const pagBreve = D.financeiro.filter(f => f.tipo==='pagar' && !f.pago && dias(t, f.venc) <= 3);
+ const ultimaCompra = {}; D.oportunidades.filter(o => o.etapa==='Ganho').forEach(o => { const d=(o.ganhoEm||o.atualizado).slice(0,10); if (!ultimaCompra[o.clienteId] || d > ultimaCompra[o.clienteId]) ultimaCompra[o.clienteId] = d; });
+ const inativos = Object.entries(ultimaCompra).filter(([,d]) => dias(d) >= 60).map(([id,d]) => ({cliente:cli(id), d})).filter(x => x.cliente);
+ const tarefasHoje = D.tarefas.filter(x => !x.feita && x.data && x.data <= t);
+ const recebido = D.financeiro.filter(f => f.tipo==='receber' && f.pago).reduce((s,f)=>s+Number(f.valor),0);
+ const pago = D.financeiro.filter(f => f.tipo==='pagar' && f.pago).reduce((s,f)=>s+Number(f.valor),0);
+ return {abertas, paradas, recVencido, recBreve, pagBreve, inativos, tarefasHoje, saldo: recebido - pago,
+   aReceber: D.financeiro.filter(f=>f.tipo==='receber'&&!f.pago).reduce((s,f)=>s+Number(f.valor),0),
+   aPagar: D.financeiro.filter(f=>f.tipo==='pagar'&&!f.pago).reduce((s,f)=>s+Number(f.valor),0),
+   funilValor: abertas.reduce((s,o)=>s+Number(o.valor||0),0) }; }
+
+/* ===== Início ===== */
+function telaInicio(){ const c = calc(); const pend = c.paradas.length + c.recVencido.length + c.tarefasHoje.length + c.inativos.length + c.recBreve.length + c.pagBreve.length;
+ $('#app').innerHTML = `<h1>${h(D.empresa.nome)}</h1><p class="sub">${h(D.empresa.segmento)} · O que sua empresa precisa hoje</p>
+ <div class="grid g4">
+  <div class="kpi"><div class="v">${D.clientes.length}</div><div class="l">Clientes</div></div>
+  <div class="kpi"><div class="v">${brl(c.funilValor)}</div><div class="l">Em negociação (${c.abertas.length})</div></div>
+  <div class="kpi"><div class="v" style="color:${c.recVencido.length?'var(--red)':'inherit'}">${brl(c.recVencido.reduce((s,f)=>s+Number(f.valor),0))}</div><div class="l">A receber vencido</div></div>
+  <div class="kpi"><div class="v">${brl(c.saldo)}</div><div class="l">Saldo (recebido − pago)</div></div></div>
+ <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Sua equipe digital encontrou ${pend} ${pend===1?'pendência':'pendências'}</h3><a class="btn pri" href="#/equipe">Ver o que fazer</a></div>
+ <p class="muted" style="margin:8px 0 0">${c.paradas.length} vendas paradas · ${c.recVencido.length} cobranças vencidas · ${c.tarefasHoje.length} tarefas para hoje · ${c.inativos.length} clientes sem comprar há 60 dias</p></div>
+ <div class="row"><button class="btn" id="nCli">+ Cliente</button><button class="btn" id="nOp">+ Venda no funil</button><button class="btn" id="nTar">+ Tarefa</button><button class="btn" id="nFin">+ Conta</button></div>
+ <h2>Produtos da EvoCore One</h2><div class="grid g3">${PRODUTOS.map(p=>`<a class="card prod" href="${p.rota}"><b>${p.nome}</b><div class="pt">${p.pt}</div><div class="muted">${p.frase}</div></a>`).join('')}</div>`;
+ $('#nCli').onclick = () => editCliente(); $('#nOp').onclick = () => editOp(); $('#nTar').onclick = () => editTarefa(); $('#nFin').onclick = () => editFin(); }
+
+/* ===== Pulse: clientes ===== */
+function telaClientes(){ $('#app').innerHTML = `<h1>EvoCore Pulse</h1><p class="sub">Clientes e vendas · cadastro, histórico e etiquetas</p>
+ <div class="row"><input id="busca" placeholder="Buscar por nome, telefone, e-mail ou etiqueta" style="flex:1;min-width:220px"><button class="btn pri" id="nCli">+ Novo cliente</button></div>
+ <div class="card" style="margin-top:12px;overflow-x:auto" id="lista"></div>`;
+ const desenha = () => { const q = $('#busca').value.toLowerCase(); const L = D.clientes.filter(c => [c.nome,c.tel,c.email,c.empresa,c.tags].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  $('#lista').innerHTML = L.length ? `<table><tr><th>Nome</th><th>Telefone</th><th>Etiquetas</th><th>Vendas</th></tr>${L.map(c=>{ const ops=D.oportunidades.filter(o=>o.clienteId===c.id); return `<tr><td><a href="#/cliente/${c.id}">${h(c.nome)}</a>${c.empresa?`<div class="muted">${h(c.empresa)}</div>`:''}</td><td>${h(c.tel)}</td><td>${String(c.tags||'').split(',').filter(Boolean).map(t=>`<span class="tag">${h(t.trim())}</span>`).join('')}</td><td>${ops.filter(o=>o.etapa==='Ganho').length} ganhas · ${ops.filter(o=>!['Ganho','Perdido'].includes(o.etapa)).length} abertas</td></tr>`; }).join('')}</table>` : `<div class="empty">Nenhum cliente${q?' encontrado':' ainda'}.</div>`; };
+ $('#busca').oninput = desenha; $('#nCli').onclick = () => editCliente(); desenha(); }
+function editCliente(id){ const c = cli(id) || {}; modal(`<h3>${id?'Editar':'Novo'} cliente</h3>
+ <label>Nome *</label><input id="f_nome" value="${h(c.nome)}"><div class="grid g2"><div><label>Telefone / WhatsApp</label><input id="f_tel" value="${h(c.tel)}" placeholder="(11) 99999-9999"></div><div><label>E-mail</label><input id="f_email" value="${h(c.email)}"></div></div>
+ <label>Empresa do cliente</label><input id="f_empresa" value="${h(c.empresa)}"><label>Etiquetas (separe por vírgula)</label><input id="f_tags" value="${h(c.tags)}" placeholder="vip, indicação">
+ <label>Observações</label><textarea id="f_obs">${h(c.obs)}</textarea>
+ <label><input type="checkbox" id="f_optin" style="width:auto" ${c.optin?'checked':''}> Aceita receber mensagens de marketing (LGPD)</label>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const f = form(['nome','tel','email','empresa','tags','obs']); f.optin = $('#f_optin').checked; if (!f.nome) return toast('Nome é obrigatório');
+  if (id) Object.assign(c, f); else { const n = Object.assign({id:uid(), criado:hoje()}, f); D.clientes.push(n); logAtv(n.id,'Cliente cadastrado','sistema'); }
+  salvar(); fechar(); toast('Cliente salvo'); rota(); };
+ if (id) $('#del').onclick = () => { if (!confirm('Excluir este cliente e todo o histórico dele? Não dá para desfazer.')) return; D.clientes = D.clientes.filter(x=>x.id!==id); D.atividades = D.atividades.filter(x=>x.clienteId!==id); D.oportunidades = D.oportunidades.filter(x=>x.clienteId!==id); salvar(); fechar(); location.hash='#/clientes'; }; }
+function telaCliente(id){ const c = cli(id); if (!c) { location.hash = '#/clientes'; return; }
+ const ops = D.oportunidades.filter(o=>o.clienteId===id), fin = D.financeiro.filter(f=>f.clienteId===id), atv = D.atividades.filter(a=>a.clienteId===id).sort((a,b)=>b.data.localeCompare(a.data));
+ $('#app').innerHTML = `<p><a href="#/clientes">← Clientes</a></p><h1>${h(c.nome)}</h1><p class="sub">${h(c.empresa)} ${c.tel?'· '+h(c.tel):''} ${c.email?'· '+h(c.email):''} · cliente desde ${dtbr(c.criado)}</p>
+ <div class="row"><button class="btn" id="ed">Editar</button>${c.tel?`<a class="btn pri" target="_blank" rel="noopener" href="${zap(c.tel,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da '+D.empresa.nome+'.')}">WhatsApp</a>`:''}<button class="btn" id="op">+ Venda</button><button class="btn" id="tr">+ Tarefa</button><button class="btn" id="fi">+ Conta a receber</button></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Linha do tempo</h3><div class="row"><input id="nota" placeholder="Registrar ligação, visita, conversa…" style="flex:1"><button class="btn sm pri" id="addNota">Registrar</button></div>
+  <div class="tl" style="margin-top:12px">${atv.map(a=>`<div><span class="muted">${new Date(a.data).toLocaleString('pt-BR')}</span><br>${h(a.texto)}</div>`).join('') || '<p class="muted">Sem registros.</p>'}</div></div>
+ <div><div class="card"><h3>Vendas</h3>${ops.map(o=>`<div class="item"><span>${h(o.titulo)} · ${brl(o.valor)}</span><span class="st ${o.etapa==='Ganho'?'ok':o.etapa==='Perdido'?'no':'at'}">${o.etapa}</span></div>`).join('') || '<p class="muted">Nenhuma.</p>'}</div>
+ <div class="card"><h3>Financeiro</h3>${fin.map(f=>`<div class="item"><span>${h(f.descricao)} · ${brl(f.valor)} · vence ${dtbr(f.venc)}</span><span class="st ${f.pago?'ok':f.venc<hoje()?'no':'at'}">${f.pago?'Pago':f.venc<hoje()?'Vencido':'Em aberto'}</span></div>`).join('') || '<p class="muted">Nada.</p>'}</div>
+ ${c.obs?`<div class="card"><h3>Observações</h3><p style="white-space:pre-wrap;margin:0">${h(c.obs)}</p></div>`:''}</div></div>`;
+ $('#ed').onclick = () => editCliente(id); $('#op').onclick = () => editOp(null, id); $('#tr').onclick = () => editTarefa(null, id); $('#fi').onclick = () => editFin(null, id, 'receber');
+ $('#addNota').onclick = () => { const t = $('#nota').value.trim(); if (!t) return; logAtv(id, t); salvar(); rota(); }; }
+function optsClientes(sel){ return '<option value="">— sem cliente —</option>' + D.clientes.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${h(c.nome)}</option>`).join(''); }
+
+/* ===== Funil de vendas ===== */
+function telaFunil(){ $('#app').innerHTML = `<h1>Funil de vendas</h1><p class="sub">EvoCore Pulse · clique numa venda para mudar a etapa ou o valor</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn pri" id="nOp">+ Nova venda</button></div>
+ <div class="kanban">${ETAPAS.map(e=>{ const L = D.oportunidades.filter(o=>o.etapa===e); return `<div class="col"><h4>${e}<span>${brl(L.reduce((s,o)=>s+Number(o.valor||0),0))}</span></h4>${L.map(o=>`<div class="op" data-id="${o.id}"><b>${h(o.titulo)}</b>${h(nomeCli(o.clienteId))}<div class="muted">${brl(o.valor)} · ${dias(o.atualizado.slice(0,10))} dias sem mexer</div></div>`).join('') || '<div class="muted" style="padding:6px">Vazio</div>'}</div>`; }).join('')}</div>`;
+ $('#nOp').onclick = () => editOp(); document.querySelectorAll('.op').forEach(el => el.onclick = () => editOp(el.dataset.id)); }
+function editOp(id, clienteId){ const o = D.oportunidades.find(x=>x.id===id) || {etapa:'Novo', clienteId}; modal(`<h3>${id?'Editar':'Nova'} venda</h3>
+ <label>O que está sendo vendido *</label><input id="f_titulo" value="${h(o.titulo)}" placeholder="Ex.: Revisão completa"><div class="grid g2"><div><label>Valor (R$)</label><input id="f_valor" type="number" step="0.01" value="${h(o.valor)}"></div><div><label>Etapa</label><select id="f_etapa">${ETAPAS.map(e=>`<option ${e===o.etapa?'selected':''}>${e}</option>`).join('')}</select></div></div>
+ <label>Cliente</label><select id="f_clienteId">${optsClientes(o.clienteId)}</select><label>Motivo da perda (se perdida)</label><input id="f_motivo" value="${h(o.motivo)}">
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const f = form(['titulo','valor','etapa','clienteId','motivo']); if (!f.titulo) return toast('Escreva o que está sendo vendido'); f.valor = Number(f.valor)||0;
+  const antes = o.etapa; f.atualizado = new Date().toISOString(); if (f.etapa==='Ganho' && antes!=='Ganho') f.ganhoEm = f.atualizado;
+  if (id) Object.assign(o, f); else D.oportunidades.push(Object.assign({id:uid(), criado:hoje()}, f));
+  if (f.clienteId && (!id || antes!==f.etapa)) logAtv(f.clienteId, `Venda "${f.titulo}" (${brl(f.valor)}) na etapa ${f.etapa}`, 'venda');
+  salvar(); fechar(); toast('Venda salva'); rota(); };
+ if (id) $('#del').onclick = () => { if (!confirm('Excluir esta venda?')) return; D.oportunidades = D.oportunidades.filter(x=>x.id!==id); salvar(); fechar(); rota(); }; }
+
+/* ===== Flow: tarefas, agenda e repetição ===== */
+function telaTarefas(){ const t = hoje(); const L = D.tarefas.slice().sort((a,b)=>(a.feita-b.feita)||String(a.data).localeCompare(String(b.data)));
+ $('#app').innerHTML = `<h1>EvoCore Flow</h1><p class="sub">Automações · tarefas, agenda e lembretes que se repetem</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn pri" id="nTar">+ Nova tarefa</button></div>
+ <div class="card">${L.map(x=>`<div class="item"><span><input type="checkbox" data-id="${x.id}" style="width:auto" ${x.feita?'checked':''}> <b style="${x.feita?'text-decoration:line-through;opacity:.6':''}">${h(x.titulo)}</b> ${x.clienteId?'· '+h(nomeCli(x.clienteId)):''}<br><span class="muted">${dtbr(x.data)} ${h(x.hora)} ${x.repete&&x.repete!=='nao'?'· repete '+({dia:'todo dia',semana:'toda semana',mes:'todo mês'}[x.repete]):''}</span></span><span>${!x.feita&&x.data&&x.data<t?'<span class="st no">Atrasada</span>':!x.feita&&x.data===t?'<span class="st at">Hoje</span>':''} <button class="btn sm" data-ed="${x.id}">Editar</button></span></div>`).join('') || '<div class="empty">Nenhuma tarefa.</div>'}</div>`;
+ $('#nTar').onclick = () => editTarefa();
+ document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editTarefa(b.dataset.ed));
+ document.querySelectorAll('input[data-id]').forEach(cb => cb.onchange = () => { const x = D.tarefas.find(y=>y.id===cb.dataset.id); x.feita = cb.checked;
+  if (cb.checked) { if (x.clienteId) logAtv(x.clienteId, 'Tarefa feita: '+x.titulo, 'tarefa');
+   if (x.repete && x.repete!=='nao' && x.data && !x.repetida) { x.repetida = true; const d = new Date(x.data+'T12:00:00'); if (x.repete==='dia') d.setDate(d.getDate()+1); if (x.repete==='semana') d.setDate(d.getDate()+7); if (x.repete==='mes') d.setMonth(d.getMonth()+1);
+    D.tarefas.push(Object.assign({}, x, {id:uid(), feita:false, data:d.toISOString().slice(0,10)})); toast('Próxima repetição criada'); } }
+  salvar(); rota(); }); }
+function editTarefa(id, clienteId){ const x = D.tarefas.find(y=>y.id===id) || {data:hoje(), clienteId, repete:'nao'}; modal(`<h3>${id?'Editar':'Nova'} tarefa</h3>
+ <label>Tarefa *</label><input id="f_titulo" value="${h(x.titulo)}"><div class="grid g2"><div><label>Data</label><input id="f_data" type="date" value="${h(x.data)}"></div><div><label>Hora</label><input id="f_hora" type="time" value="${h(x.hora)}"></div></div>
+ <label>Repetir</label><select id="f_repete">${[['nao','Não repete'],['dia','Todo dia'],['semana','Toda semana'],['mes','Todo mês']].map(([v,l])=>`<option value="${v}" ${v===x.repete?'selected':''}>${l}</option>`).join('')}</select>
+ <label>Cliente</label><select id="f_clienteId">${optsClientes(x.clienteId)}</select>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const f = form(['titulo','data','hora','repete','clienteId']); if (!f.titulo) return toast('Escreva a tarefa'); if (id) Object.assign(x, f); else D.tarefas.push(Object.assign({id:uid(), feita:false}, f)); salvar(); fechar(); toast('Tarefa salva'); rota(); };
+ if (id) $('#del').onclick = () => { D.tarefas = D.tarefas.filter(y=>y.id!==id); salvar(); fechar(); rota(); }; }
+
+/* ===== Money: financeiro ===== */
+function telaFinanceiro(){ const c = calc(), t = hoje(); const L = D.financeiro.slice().sort((a,b)=>(a.pago-b.pago)||a.venc.localeCompare(b.venc));
+ $('#app').innerHTML = `<h1>EvoCore Money</h1><p class="sub">Gestão financeira · contas a receber e a pagar. Os valores são os que você registrou.</p>
+ <div class="grid g4"><div class="kpi"><div class="v">${brl(c.aReceber)}</div><div class="l">A receber</div></div><div class="kpi"><div class="v">${brl(c.aPagar)}</div><div class="l">A pagar</div></div>
+ <div class="kpi"><div class="v" style="color:var(--red)">${brl(c.recVencido.reduce((s,f)=>s+Number(f.valor),0))}</div><div class="l">Recebimentos vencidos</div></div><div class="kpi"><div class="v">${brl(c.saldo)}</div><div class="l">Saldo realizado</div></div></div>
+ <div class="row" style="margin:14px 0"><button class="btn pri" id="nR">+ Conta a receber</button><button class="btn" id="nP">+ Conta a pagar</button></div>
+ <div class="card" style="overflow-x:auto">${L.length?`<table><tr><th>Descrição</th><th>Tipo</th><th>Valor</th><th>Vencimento</th><th>Situação</th><th></th></tr>${L.map(f=>`<tr><td>${h(f.descricao)}${f.clienteId?`<div class="muted">${h(nomeCli(f.clienteId))}</div>`:''}</td><td>${f.tipo==='receber'?'Receber':'Pagar'}</td><td>${brl(f.valor)}</td><td>${dtbr(f.venc)}</td><td><span class="st ${f.pago?'ok':f.venc<t?'no':'at'}">${f.pago?'Pago':f.venc<t?'Vencido':'Em aberto'}</span></td><td><button class="btn sm" data-pg="${f.id}">${f.pago?'Desfazer':'Marcar pago'}</button> <button class="btn sm" data-ed="${f.id}">Editar</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhuma conta registrada.</div>'}</div>`;
+ $('#nR').onclick = () => editFin(null,null,'receber'); $('#nP').onclick = () => editFin(null,null,'pagar');
+ document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editFin(b.dataset.ed));
+ document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { const f = D.financeiro.find(x=>x.id===b.dataset.pg); f.pago = !f.pago; f.pagoEm = f.pago ? hoje() : ''; if (f.pago && f.clienteId) logAtv(f.clienteId, `Pagamento confirmado: ${f.descricao} (${brl(f.valor)})`, 'financeiro'); salvar(); rota(); }); }
+function editFin(id, clienteId, tipo){ const f = D.financeiro.find(x=>x.id===id) || {tipo:tipo||'receber', venc:hoje(), clienteId}; modal(`<h3>${id?'Editar':'Nova'} conta ${f.tipo==='receber'?'a receber':'a pagar'}</h3>
+ <label>Descrição *</label><input id="f_descricao" value="${h(f.descricao)}"><div class="grid g2"><div><label>Valor (R$) *</label><input id="f_valor" type="number" step="0.01" value="${h(f.valor)}"></div><div><label>Vencimento</label><input id="f_venc" type="date" value="${h(f.venc)}"></div></div>
+ <label>Categoria</label><input id="f_categoria" value="${h(f.categoria)}" placeholder="Ex.: Serviços, Aluguel, Fornecedor"><label>Cliente</label><select id="f_clienteId">${optsClientes(f.clienteId)}</select>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const n = form(['descricao','valor','venc','categoria','clienteId']); n.valor = Number(n.valor)||0; if (!n.descricao || !n.valor) return toast('Preencha descrição e valor');
+  if (id) Object.assign(f, n); else D.financeiro.push(Object.assign({id:uid(), tipo:f.tipo, pago:false}, n)); salvar(); fechar(); toast('Conta salva'); rota(); };
+ if (id) $('#del').onclick = () => { if (!confirm('Excluir esta conta?')) return; D.financeiro = D.financeiro.filter(x=>x.id!==id); salvar(); fechar(); rota(); }; }
+
+/* ===== Team: funcionários digitais (por regras, sem IA paga) ===== */
+function resumoIA(){ const c = calc(); return `Sou dono(a) da empresa "${D.empresa.nome}" (${D.empresa.segmento}). Números de hoje: ${D.clientes.length} clientes; ${c.abertas.length} vendas em negociação somando ${brl(c.funilValor)}; ${c.paradas.length} vendas paradas há 7 dias ou mais; ${c.recVencido.length} cobranças vencidas somando ${brl(c.recVencido.reduce((s,f)=>s+Number(f.valor),0))}; a receber ${brl(c.aReceber)}; a pagar ${brl(c.aPagar)}; saldo realizado ${brl(c.saldo)}; ${c.inativos.length} clientes sem comprar há 60 dias. Vendas ganhas: ${D.oportunidades.filter(o=>o.etapa==='Ganho').length}; perdidas: ${D.oportunidades.filter(o=>o.etapa==='Perdido').length}. Com base só nesses números, me diga em passos simples: 1) as 3 prioridades desta semana; 2) onde estou perdendo dinheiro; 3) uma ação para vender mais. Não invente dados que não estão aqui.`; }
+function telaEquipe(){ const c = calc(), E = D.empresa.nome;
+ const bloco = (sig, nome, papel, itens, vazio) => `<div class="card agent"><div class="who"><div class="av">${sig}</div><div><h3 style="margin:0">${nome}</h3><span class="muted">${papel}</span></div></div><div style="margin-top:8px">${itens.length?itens.join(''):`<p class="muted">${vazio}</p>`}</div></div>`;
+ const acao = (txt, tel, msg, cid, extra='') => `<div class="item"><span>${txt}</span><span class="row">${tel?`<a class="btn sm pri" target="_blank" rel="noopener" data-log="${cid||''}" data-msg="${h(msg)}" href="${zap(tel,msg)}">Enviar no WhatsApp</a>`:'<span class="muted">sem telefone</span>'}${extra}</span></div>`;
+ const vend = c.paradas.map(o => { const k = cli(o.clienteId)||{}; return acao(`<b>${h(o.titulo)}</b> · ${h(k.nome||'sem cliente')} · ${dias(o.atualizado.slice(0,10))} dias parada`, k.tel, `Olá, ${(k.nome||'').split(' ')[0]}! Tudo bem? Aqui é da ${E}. Passando para saber se ficou alguma dúvida sobre "${o.titulo}". Posso te ajudar a fechar?`, o.clienteId); });
+ const fin = c.recVencido.concat(c.recBreve).map(f => { const k = cli(f.clienteId)||{}; const venc = f.venc < hoje(); return acao(`<b>${h(f.descricao)}</b> · ${brl(f.valor)} · ${venc?'venceu':'vence'} ${dtbr(f.venc)} · ${h(k.nome||'sem cliente')}`, k.tel, venc?`Olá, ${(k.nome||'').split(' ')[0]}! Aqui é da ${E}. Consta em aberto "${f.descricao}", de ${brl(f.valor)}, vencido em ${dtbr(f.venc)}. Se já pagou, desconsidere. Posso enviar os dados para pagamento?`:`Olá, ${(k.nome||'').split(' ')[0]}! Aqui é da ${E}. Lembrete: "${f.descricao}", de ${brl(f.valor)}, vence em ${dtbr(f.venc)}.`, f.clienteId); }).concat(c.pagBreve.map(f => `<div class="item"><span>Você precisa pagar <b>${h(f.descricao)}</b> · ${brl(f.valor)} · ${dtbr(f.venc)}</span></div>`));
+ const pos = c.inativos.map(x => acao(`<b>${h(x.cliente.nome)}</b> · última compra em ${dtbr(x.d)} (${dias(x.d)} dias)${x.cliente.optin?'':' · <span class="st pl">sem autorização de marketing</span>'}`, x.cliente.optin ? x.cliente.tel : '', `Olá, ${x.cliente.nome.split(' ')[0]}! Aqui é da ${E}. Faz um tempo que você não aparece por aqui. Posso te ajudar com algo?`, x.cliente.id));
+ const sec = c.tarefasHoje.map(x => `<div class="item"><span><b>${h(x.titulo)}</b> · ${dtbr(x.data)} ${h(x.hora)} ${x.clienteId?'· '+h(nomeCli(x.clienteId)):''}</span><a class="btn sm" href="#/tarefas">Abrir</a></div>`);
+ $('#app').innerHTML = `<h1>EvoCore Team</h1><p class="sub">Funcionários digitais · cada um olha seus dados e prepara o que fazer. Você confere e decide enviar.</p>
+ <div class="aviso">Estes funcionários trabalham por regras fixas, sem custo. Nada é enviado sozinho: cada mensagem abre no seu WhatsApp para você revisar e enviar. Atendimento automático com IA e envio automático exigem servidor pago e estão planejados.</div>
+ <div class="grid g2">
+ ${bloco('V','Vendedor digital','Vendas paradas há 7 dias ou mais', vend, 'Nenhuma venda parada. Bom trabalho!')}
+ ${bloco('F','Assistente financeiro','Cobranças vencidas e vencendo em até 3 dias', fin, 'Nenhuma cobrança pendente.')}
+ ${bloco('P','Assistente de pós-venda (EvoCore Boost)','Clientes sem comprar há 60 dias ou mais', pos, 'Nenhum cliente inativo.')}
+ ${bloco('S','Secretária digital','Tarefas de hoje e atrasadas', sec, 'Agenda livre hoje.')}
+ </div>
+ <div class="card agent"><div class="who"><div class="av">G</div><div><h3 style="margin:0">Gerente digital (EvoCore Mind)</h3><span class="muted">Inteligência artificial · usa a sua conta de IA, sem custo extra</span></div></div>
+ <p>Leva um resumo dos seus números para uma IA e pede as prioridades da semana. Nenhum nome de cliente é enviado, só os totais.</p>
+ <textarea id="ia" readonly style="min-height:110px">${h(resumoIA())}</textarea>
+ <div class="row" style="margin-top:8px"><a class="btn pri" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent(resumoIA())}">Perguntar ao Claude</a><button class="btn" id="cpIA">Copiar resumo</button></div></div>`;
+ $('#cpIA').onclick = async () => { try { await navigator.clipboard.writeText(resumoIA()); toast('Resumo copiado'); } catch(e){ $('#ia').select(); document.execCommand('copy'); toast('Resumo copiado'); } };
+ document.querySelectorAll('[data-msg]').forEach(a => a.addEventListener('click', () => { if (a.dataset.log) { logAtv(a.dataset.log, 'Mensagem aberta no WhatsApp: ' + a.dataset.msg, 'whatsapp'); salvar(); } })); }
+
+/* ===== Vision: relatórios ===== */
+function telaRelatorios(){ const c = calc(); const porEtapa = ETAPAS.map(e => ({e, v:D.oportunidades.filter(o=>o.etapa===e).reduce((s,o)=>s+Number(o.valor||0),0), n:D.oportunidades.filter(o=>o.etapa===e).length})); const maxE = Math.max(1, ...porEtapa.map(x=>x.v));
+ const meses = []; for (let i=5;i>=0;i--){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); meses.push(d.toISOString().slice(0,7)); }
+ const rec = meses.map(m => ({m, r:D.financeiro.filter(f=>f.tipo==='receber'&&f.pago&&(f.pagoEm||f.venc).slice(0,7)===m).reduce((s,f)=>s+Number(f.valor),0), p:D.financeiro.filter(f=>f.tipo==='pagar'&&f.pago&&(f.pagoEm||f.venc).slice(0,7)===m).reduce((s,f)=>s+Number(f.valor),0)})); const maxM = Math.max(1, ...rec.map(x=>Math.max(x.r,x.p)));
+ const ganhas = D.oportunidades.filter(o=>o.etapa==='Ganho').length, perdidas = D.oportunidades.filter(o=>o.etapa==='Perdido').length; const conv = ganhas+perdidas ? Math.round(ganhas/(ganhas+perdidas)*100) : 0;
+ const motivos = {}; D.oportunidades.filter(o=>o.etapa==='Perdido'&&o.motivo).forEach(o => motivos[o.motivo] = (motivos[o.motivo]||0)+1);
+ const nomeMes = m => ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(m.slice(5))-1] + '/' + m.slice(2,4);
+ $('#app').innerHTML = `<h1>EvoCore Vision</h1><p class="sub">Relatórios e indicadores · calculados só com o que você registrou</p>
+ <div class="grid g4"><div class="kpi"><div class="v">${conv}%</div><div class="l">Taxa de fechamento (${ganhas} ganhas / ${perdidas} perdidas)</div></div><div class="kpi"><div class="v">${brl(c.funilValor)}</div><div class="l">Valor em negociação</div></div><div class="kpi"><div class="v">${c.paradas.length}</div><div class="l">Vendas paradas</div></div><div class="kpi"><div class="v">${c.inativos.length}</div><div class="l">Clientes inativos</div></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Funil por etapa (valor)</h3>${porEtapa.map(x=>`<div class="bar"><span class="t">${x.e} (${x.n})</span><span class="b"><i style="width:${x.v/maxE*100}%"></i></span><span class="n">${brl(x.v)}</span></div>`).join('')}</div>
+ <div class="card"><h3>Recebido x pago nos últimos 6 meses</h3>${rec.map(x=>`<div class="bar"><span class="t">${nomeMes(x.m)} recebido</span><span class="b"><i style="width:${x.r/maxM*100}%"></i></span><span class="n">${brl(x.r)}</span></div><div class="bar"><span class="t muted">pago</span><span class="b"><i style="width:${x.p/maxM*100}%;background:var(--red)"></i></span><span class="n">${brl(x.p)}</span></div>`).join('')}</div></div>
+ <div class="card"><h3>Motivos de perda</h3>${Object.entries(motivos).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div class="item"><span>${h(m)}</span><b>${n}</b></div>`).join('') || '<p class="muted">Nenhum motivo registrado.</p>'}</div>
+ <button class="btn" onclick="print()">Imprimir ou salvar em PDF</button>`; }
+
+/* ===== Help: diagnóstico ===== */
+function telaDiagnostico(){ const P = [['func','Quantas pessoas trabalham na empresa?',3],['atend','Horas por dia gastas respondendo clientes',2],['prop','Propostas ou orçamentos enviados por semana',10],['semRetorno','Desses, quantos ficam sem acompanhamento',4],['cobr','Cobranças feitas por mês',15],['adm','Horas por semana em tarefas administrativas',8],['hora','Quanto vale 1 hora de trabalho (R$)',30],['ticket','Valor médio de uma venda (R$)',300]];
+ $('#app').innerHTML = `<h1>Onde minha empresa está perdendo tempo e dinheiro?</h1><p class="sub">EvoCore Help · responda com números aproximados. O resultado é uma estimativa, não uma garantia.</p>
+ <div class="grid g2"><div class="card">${P.map(([k,q,v])=>`<label>${q}</label><input type="number" min="0" id="d_${k}" value="${v}">`).join('')}<button class="btn pri" id="calc" style="margin-top:12px">Calcular</button></div><div class="card" id="res"><p class="muted">Preencha e clique em Calcular.</p></div></div>`;
+ $('#calc').onclick = () => { const v = k => Number($('#d_'+k).value)||0;
+  const hAtend = v('atend')*22*0.3, hAdm = v('adm')*4.3*0.4, hCobr = v('cobr')*0.25, horas = Math.round(hAtend+hAdm+hCobr);
+  const vendas = Math.round(v('semRetorno')*4.3*0.1), valorVendas = vendas*v('ticket');
+  $('#res').innerHTML = `<h3>Seu diagnóstico</h3>
+  <p><b>${horas} horas por mês</b> podem ser organizadas melhor (cerca de ${brl(horas*v('hora'))} em tempo de trabalho).</p>
+  <p><b>${Math.round(v('semRetorno')*4.3)} orçamentos por mês</b> ficam sem acompanhamento. Se 1 em cada 10 fechar com um lembrete, seriam cerca de <b>${vendas} vendas a mais</b> (${brl(valorVendas)}).</p>
+  <h3>Por onde começar</h3><ol>${v('semRetorno')>0?'<li>Use o <b>Funil</b> e o <b>Vendedor digital</b> para não deixar orçamento parado.</li>':''}${v('cobr')>0?'<li>Registre as cobranças no <b>EvoCore Money</b>; o <b>Assistente financeiro</b> avisa vencimentos.</li>':''}<li>Coloque tarefas repetitivas no <b>EvoCore Flow</b> com repetição.</li></ol>
+  <p class="muted">Premissas: 30% do atendimento e 40% do administrativo podem ser organizados; 15 minutos por cobrança; 10% dos orçamentos recuperados. Ajuste os números para o seu caso.</p>${D.empresa.nome?'':'<a class="btn pri" href="#/">Começar a usar grátis</a>'}`; }; }
+
+/* ===== Link: dados, backup e importação ===== */
+function telaConfig(){ $('#app').innerHTML = `<h1>EvoCore Link</h1><p class="sub">Integrações, dados e backup</p>
+ <div class="grid g2"><div class="card"><h3>Sua empresa</h3><label>Nome</label><input id="f_nome" value="${h(D.empresa.nome)}"><label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option ${s===D.empresa.segmento?'selected':''}>${s}</option>`).join('')}</select><button class="btn pri" id="svEmp" style="margin-top:10px">Salvar</button></div>
+ <div class="card"><h3>Backup (faça toda semana)</h3><p class="muted">Seus dados ficam só neste navegador. Se limpar o navegador ou trocar de aparelho, eles somem. Guarde o arquivo de backup.</p><div class="row"><button class="btn pri" id="exp">Baixar backup</button><label class="btn" style="margin:0">Restaurar backup<input type="file" id="imp" accept=".json" hidden></label></div></div>
+ <div class="card"><h3>Importar clientes de planilha</h3><p class="muted">No Excel: Arquivo → Salvar como → CSV. A primeira linha deve ter os títulos (nome, telefone, email, empresa, etiquetas).</p><label class="btn" style="margin:0">Escolher arquivo CSV<input type="file" id="csv" accept=".csv,text/csv" hidden></label><p id="csvRes" class="muted"></p></div>
+ <div class="card"><h3>WhatsApp</h3><p>Funciona por link oficial do WhatsApp (wa.me): a mensagem abre pronta e você envia. <span class="st ok">Funcionando</span></p><p class="muted">Envio automático e caixa de entrada compartilhada exigem a API oficial da Meta, empresa verificada e servidor. <span class="st pl">Planejado</span></p></div>
+ <div class="card"><h3>Privacidade (LGPD)</h3><p class="muted">Nada é enviado para servidor. Você pode apagar tudo a qualquer momento.</p><button class="btn dng" id="zerar">Apagar todos os dados deste aparelho</button></div>
+ <div class="card"><h3>Situação das funcionalidades</h3><div id="stat"></div></div></div>`;
+ const S = [['Clientes, histórico e etiquetas','ok'],['Funil de vendas e motivos de perda','ok'],['Tarefas, agenda e repetição','ok'],['Contas a receber e a pagar','ok'],['Funcionários digitais por regras','ok'],['Relatórios e diagnóstico','ok'],['Backup e importação CSV','ok'],['Gerente digital com IA (pela sua conta)','ok'],['Login com várias pessoas e aparelhos','pl'],['Atendimento automático com IA no WhatsApp','pl'],['Cobrança de assinaturas','pl']];
+ $('#stat').innerHTML = S.map(([n,s])=>`<div class="item"><span>${n}</span><span class="st ${s}">${s==='ok'?'Funcionando':'Planejado (exige servidor)'}</span></div>`).join('');
+ $('#svEmp').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome'); D.empresa = f; salvar(); toast('Salvo'); };
+ $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'})); a.download = 'evocore-backup-'+hoje()+'.json'; a.click(); };
+ $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (!x.clientes) throw 0; if (!confirm('Substituir os dados atuais pelo backup?')) return; D = Object.assign(VAZIO(), x); salvar(); toast('Backup restaurado'); rota(); } catch(_) { toast('Arquivo de backup inválido'); } }; r.readAsText(f); };
+ $('#csv').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const n = importarCSV(r.result); $('#csvRes').textContent = n.ok + ' clientes importados, ' + n.dup + ' repetidos ignorados.'; }; r.readAsText(f); };
+ $('#zerar').onclick = () => { if (!confirm('Apagar TODOS os dados? Baixe um backup antes. Não dá para desfazer.')) return; D = VAZIO(); salvar(); location.hash = '#/'; rota(); }; }
+function importarCSV(txt){ const linhas = txt.replace(/\r/g,'').split('\n').filter(l=>l.trim()); if (linhas.length < 2) return {ok:0,dup:0};
+ const sep = (linhas[0].match(/;/g)||[]).length > (linhas[0].match(/,/g)||[]).length ? ';' : ',';
+ const parse = l => { const out=[]; let cur='', q=false; for (const ch of l) { if (ch==='"') q=!q; else if (ch===sep && !q) { out.push(cur); cur=''; } else cur+=ch; } out.push(cur); return out.map(s=>s.trim()); };
+ const cab = parse(linhas[0]).map(s=>s.toLowerCase()); const idx = nomes => cab.findIndex(c => nomes.some(n => c.includes(n)));
+ const iN = idx(['nome','name']), iT = idx(['tel','fone','celular','whats']), iE = idx(['mail']), iEm = idx(['empresa','company']), iTg = idx(['etiqueta','tag']);
+ let ok=0, dup=0; linhas.slice(1).forEach(l => { const c = parse(l); const nome = c[iN>=0?iN:0]; if (!nome) return; const tel = iT>=0?c[iT]:''; if (D.clientes.some(x => x.nome.toLowerCase()===nome.toLowerCase() && String(x.tel).replace(/\D/g,'')===String(tel).replace(/\D/g,''))) { dup++; return; }
+  const n = {id:uid(), criado:hoje(), nome, tel, email:iE>=0?c[iE]:'', empresa:iEm>=0?c[iEm]:'', tags:iTg>=0?c[iTg]:'', obs:'', optin:false}; D.clientes.push(n); logAtv(n.id,'Importado de planilha','sistema'); ok++; });
+ salvar(); return {ok,dup}; }
+function telaProdutos(){ $('#app').innerHTML = `<h1>Produtos EvoCore One</h1><div class="grid g3">${PRODUTOS.map(p=>`<div class="card"><b>${p.nome}</b><div style="color:var(--ac2);font-weight:700">${p.pt}</div><div class="muted">${p.frase}</div></div>`).join('')}</div>`; }
+
+rota();
+</script>
+</body>
+</html>
