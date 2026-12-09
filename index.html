@@ -51,6 +51,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{margin:0 0 10px;position:relative}.tl div:before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
 .empty{text-align:center;color:var(--tx3);padding:24px}
 .aviso{background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.35);border-radius:12px;padding:10px 14px;font-size:13px;color:#cdf5ef;margin:10px 0}
+body.claro{--bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--card2:#eaf1f8;--line:#d5e0ec;--tx:#0b1b2e;--tx2:#3d5671;--tx3:#6b8099;--ac:#0d9488;--ac2:#0f766e}body.claro header{background:rgba(244,247,251,.96)}body.claro .btn.pri{color:#fff}body.claro .aviso{color:#0b3b36}body.claro .btn.dng{color:#b91c1c;border-color:#fca5a5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tabs a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--tx2);font-weight:600;font-size:13.5px}.tabs a.on{background:var(--ac);color:#04201d;border-color:var(--ac)}
+.doc{background:#fff;color:#111;border-radius:12px;padding:28px;max-width:800px}.doc table th,.doc table td{border-bottom:1px solid #ddd;color:#111}.doc h2{margin-top:0}
+@media print{body.pdoc *{visibility:hidden}body.pdoc .doc,body.pdoc .doc *{visibility:visible}body.pdoc .doc{position:absolute;left:0;top:0;width:100%;padding:0}}
 @media(max-width:760px){nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}h1{font-size:23px}}
 @media print{header,nav,.btn,footer{display:none!important}body{background:#fff;color:#000}.card{background:#fff;color:#000}}
 </style>
@@ -84,7 +88,7 @@ const SEGMENTOS = ['Comércio e varejo','Distribuidora','Clínica ou consultóri
 
 /* ===== Dados (só neste aparelho) ===== */
 const KEY = 'evocore_one_v1';
-const VAZIO = () => ({empresa:{nome:'',segmento:''},clientes:[],atividades:[],oportunidades:[],tarefas:[],financeiro:[]});
+const VAZIO = () => ({empresa:{nome:'',segmento:'',tel:'',doc:''},clientes:[],atividades:[],oportunidades:[],tarefas:[],financeiro:[],produtos:[],orcamentos:[],respostas:[],metas:{},config:{tema:'escuro'}});
 let D = (()=>{ try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.clientes) return Object.assign(VAZIO(), x); } catch(e){} return VAZIO(); })();
 function salvar(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e){ toast('Não consegui salvar: memória do navegador cheia'); } }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
@@ -107,7 +111,7 @@ function form(campos){ const o={}; campos.forEach(c => { const el = document.get
 
 /* ===== Navegação ===== */
 function menu(){ const r = location.hash.split('/')[1] || ''; $('#nav').innerHTML = NAV.map(([href,a,b]) => `<a href="${href}" class="${(href.split('/')[1]||'')===r?'on':''}">${a}<small>${b}</small></a>`).join(''); }
-function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos};
+function rota(){ menu(); const p = location.hash.replace(/^#\/?/,'').split('/'); const T = {'':telaInicio, clientes:telaClientes, cliente:telaCliente, funil:telaFunil, equipe:telaEquipe, tarefas:telaTarefas, financeiro:telaFinanceiro, relatorios:telaRelatorios, diagnostico:telaDiagnostico, config:telaConfig, produtos:telaProdutos, catalogo:telaCatalogo, orcamentos:telaOrcamentos, orcamento:telaOrcamento, respostas:telaRespostas, campanhas:telaCampanhas, busca:telaBusca};
   if (!D.empresa.nome && p[0] !== 'diagnostico' && p[0] !== 'produtos') return telaBoasVindas();
   (T[p[0]] || telaInicio)(p[1]); window.scrollTo(0,0); }
 window.addEventListener('hashchange', rota);
@@ -120,7 +124,7 @@ function telaBoasVindas(){ $('#app').innerHTML = `
  <label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option>${s}</option>`).join('')}</select>
  <div class="row" style="margin-top:14px"><button class="btn pri" id="bvOk">Começar</button><a class="btn" href="#/diagnostico">Antes, fazer o diagnóstico</a></div></div>
  <div class="card"><h3>O que tem dentro</h3>${PRODUTOS.map(p=>`<p style="margin:6px 0"><b>${p.nome}</b> — <span style="color:var(--ac2)">${p.pt}</span><br><span class="muted">${p.frase}</span></p>`).join('')}</div></div>`;
- $('#bvOk').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome da empresa'); D.empresa = f; salvar(); location.hash = '#/'; rota(); }; }
+ $('#bvOk').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome da empresa'); D.empresa = Object.assign(D.empresa||{}, f); if (!D.respostas.length) D.respostas = respostasPadrao(f.nome, f.segmento); salvar(); location.hash = '#/'; rota(); }; }
 
 /* ===== Indicadores comuns ===== */
 function calc(){ const t = hoje(); const abertas = D.oportunidades.filter(o => !['Ganho','Perdido'].includes(o.etapa));
@@ -148,42 +152,43 @@ function telaInicio(){ const c = calc(); const pend = c.paradas.length + c.recVe
   <div class="kpi"><div class="v">${brl(c.saldo)}</div><div class="l">Saldo (recebido − pago)</div></div></div>
  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Sua equipe digital encontrou ${pend} ${pend===1?'pendência':'pendências'}</h3><a class="btn pri" href="#/equipe">Ver o que fazer</a></div>
  <p class="muted" style="margin:8px 0 0">${c.paradas.length} vendas paradas · ${c.recVencido.length} cobranças vencidas · ${c.tarefasHoje.length} tarefas para hoje · ${c.inativos.length} clientes sem comprar há 60 dias</p></div>
- <div class="row"><button class="btn" id="nCli">+ Cliente</button><button class="btn" id="nOp">+ Venda no funil</button><button class="btn" id="nTar">+ Tarefa</button><button class="btn" id="nFin">+ Conta</button></div>
+ ${metaBox()}<div class="row" style="margin-bottom:10px"><input id="bg" placeholder="Buscar em clientes, produtos, orçamentos e vendas" style="flex:1;min-width:220px"><button class="btn" id="bgo">Buscar</button></div><div class="row"><button class="btn" id="nCli">+ Cliente</button><a class="btn" href="#/orcamento/novo">+ Orçamento</a><button class="btn" id="nOp">+ Venda no funil</button><button class="btn" id="nTar">+ Tarefa</button><button class="btn" id="nFin">+ Conta</button></div>
  <h2>Produtos da EvoCore One</h2><div class="grid g3">${PRODUTOS.map(p=>`<a class="card prod" href="${p.rota}"><b>${p.nome}</b><div class="pt">${p.pt}</div><div class="muted">${p.frase}</div></a>`).join('')}</div>`;
- $('#nCli').onclick = () => editCliente(); $('#nOp').onclick = () => editOp(); $('#nTar').onclick = () => editTarefa(); $('#nFin').onclick = () => editFin(); }
+ $('#nCli').onclick = () => editCliente(); $('#nOp').onclick = () => editOp(); $('#nTar').onclick = () => editTarefa(); $('#nFin').onclick = () => editFin();
+ const ir = () => { const q = $('#bg').value.trim(); if (q) location.hash = '#/busca/' + encodeURIComponent(q); }; $('#bgo').onclick = ir; $('#bg').onkeydown = e => { if (e.key==='Enter') ir(); }; ligaMeta(); }
 
 /* ===== Pulse: clientes ===== */
-function telaClientes(){ $('#app').innerHTML = `<h1>EvoCore Pulse</h1><p class="sub">Clientes e vendas · cadastro, histórico e etiquetas</p>
+function telaClientes(){ $('#app').innerHTML = `<h1>EvoCore Pulse</h1><p class="sub">Clientes e vendas · cadastro, histórico e etiquetas</p>${abasPulse('clientes')}
  <div class="row"><input id="busca" placeholder="Buscar por nome, telefone, e-mail ou etiqueta" style="flex:1;min-width:220px"><button class="btn pri" id="nCli">+ Novo cliente</button></div>
  <div class="card" style="margin-top:12px;overflow-x:auto" id="lista"></div>`;
  const desenha = () => { const q = $('#busca').value.toLowerCase(); const L = D.clientes.filter(c => [c.nome,c.tel,c.email,c.empresa,c.tags].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
-  $('#lista').innerHTML = L.length ? `<table><tr><th>Nome</th><th>Telefone</th><th>Etiquetas</th><th>Vendas</th></tr>${L.map(c=>{ const ops=D.oportunidades.filter(o=>o.clienteId===c.id); return `<tr><td><a href="#/cliente/${c.id}">${h(c.nome)}</a>${c.empresa?`<div class="muted">${h(c.empresa)}</div>`:''}</td><td>${h(c.tel)}</td><td>${String(c.tags||'').split(',').filter(Boolean).map(t=>`<span class="tag">${h(t.trim())}</span>`).join('')}</td><td>${ops.filter(o=>o.etapa==='Ganho').length} ganhas · ${ops.filter(o=>!['Ganho','Perdido'].includes(o.etapa)).length} abertas</td></tr>`; }).join('')}</table>` : `<div class="empty">Nenhum cliente${q?' encontrado':' ainda'}.</div>`; };
+  $('#lista').innerHTML = L.length ? `<table><tr><th>Nome</th><th>Tipo</th><th>Telefone</th><th>Etiquetas</th><th>Vendas</th></tr>${L.map(c=>{ const ops=D.oportunidades.filter(o=>o.clienteId===c.id); return `<tr><td><a href="#/cliente/${c.id}">${h(c.nome)}</a>${c.empresa?`<div class="muted">${h(c.empresa)}</div>`:''}</td><td>${h(c.tipo||'Cliente')}</td><td>${h(c.tel)}</td><td>${String(c.tags||'').split(',').filter(Boolean).map(t=>`<span class="tag">${h(t.trim())}</span>`).join('')}</td><td>${ops.filter(o=>o.etapa==='Ganho').length} ganhas · ${ops.filter(o=>!['Ganho','Perdido'].includes(o.etapa)).length} abertas</td></tr>`; }).join('')}</table>` : `<div class="empty">Nenhum cliente${q?' encontrado':' ainda'}.</div>`; };
  $('#busca').oninput = desenha; $('#nCli').onclick = () => editCliente(); desenha(); }
 function editCliente(id){ const c = cli(id) || {}; modal(`<h3>${id?'Editar':'Novo'} cliente</h3>
  <label>Nome *</label><input id="f_nome" value="${h(c.nome)}"><div class="grid g2"><div><label>Telefone / WhatsApp</label><input id="f_tel" value="${h(c.tel)}" placeholder="(11) 99999-9999"></div><div><label>E-mail</label><input id="f_email" value="${h(c.email)}"></div></div>
- <label>Empresa do cliente</label><input id="f_empresa" value="${h(c.empresa)}"><label>Etiquetas (separe por vírgula)</label><input id="f_tags" value="${h(c.tags)}" placeholder="vip, indicação">
+ <div class="grid g2"><div><label>Empresa do cliente</label><input id="f_empresa" value="${h(c.empresa)}"></div><div><label>Tipo</label><select id="f_tipo">${['Cliente','Lead','Fornecedor'].map(t=>`<option ${t===(c.tipo||'Cliente')?'selected':''}>${t}</option>`).join('')}</select></div></div><label>Etiquetas (separe por vírgula)</label><input id="f_tags" value="${h(c.tags)}" placeholder="vip, indicação">
  <label>Observações</label><textarea id="f_obs">${h(c.obs)}</textarea>
  <label><input type="checkbox" id="f_optin" style="width:auto" ${c.optin?'checked':''}> Aceita receber mensagens de marketing (LGPD)</label>
  <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
- $('#ok').onclick = () => { const f = form(['nome','tel','email','empresa','tags','obs']); f.optin = $('#f_optin').checked; if (!f.nome) return toast('Nome é obrigatório');
+ $('#ok').onclick = () => { const f = form(['nome','tel','email','empresa','tipo','tags','obs']); f.optin = $('#f_optin').checked; if (!f.nome) return toast('Nome é obrigatório');
   if (id) Object.assign(c, f); else { const n = Object.assign({id:uid(), criado:hoje()}, f); D.clientes.push(n); logAtv(n.id,'Cliente cadastrado','sistema'); }
   salvar(); fechar(); toast('Cliente salvo'); rota(); };
  if (id) $('#del').onclick = () => { if (!confirm('Excluir este cliente e todo o histórico dele? Não dá para desfazer.')) return; D.clientes = D.clientes.filter(x=>x.id!==id); D.atividades = D.atividades.filter(x=>x.clienteId!==id); D.oportunidades = D.oportunidades.filter(x=>x.clienteId!==id); salvar(); fechar(); location.hash='#/clientes'; }; }
 function telaCliente(id){ const c = cli(id); if (!c) { location.hash = '#/clientes'; return; }
  const ops = D.oportunidades.filter(o=>o.clienteId===id), fin = D.financeiro.filter(f=>f.clienteId===id), atv = D.atividades.filter(a=>a.clienteId===id).sort((a,b)=>b.data.localeCompare(a.data));
  $('#app').innerHTML = `<p><a href="#/clientes">← Clientes</a></p><h1>${h(c.nome)}</h1><p class="sub">${h(c.empresa)} ${c.tel?'· '+h(c.tel):''} ${c.email?'· '+h(c.email):''} · cliente desde ${dtbr(c.criado)}</p>
- <div class="row"><button class="btn" id="ed">Editar</button>${c.tel?`<a class="btn pri" target="_blank" rel="noopener" href="${zap(c.tel,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da '+D.empresa.nome+'.')}">WhatsApp</a>`:''}<button class="btn" id="op">+ Venda</button><button class="btn" id="tr">+ Tarefa</button><button class="btn" id="fi">+ Conta a receber</button></div>
+ <div class="row"><button class="btn" id="ed">Editar</button>${c.tel?`<a class="btn pri" target="_blank" rel="noopener" href="${zap(c.tel,'Olá, '+c.nome.split(' ')[0]+'! Aqui é da '+D.empresa.nome+'.')}">WhatsApp</a>`:''}<button class="btn" id="op">+ Venda</button><button class="btn" id="tr">+ Tarefa</button><button class="btn" id="fi">+ Conta a receber</button><button class="btn" id="oc">+ Orçamento</button></div>
  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Linha do tempo</h3><div class="row"><input id="nota" placeholder="Registrar ligação, visita, conversa…" style="flex:1"><button class="btn sm pri" id="addNota">Registrar</button></div>
   <div class="tl" style="margin-top:12px">${atv.map(a=>`<div><span class="muted">${new Date(a.data).toLocaleString('pt-BR')}</span><br>${h(a.texto)}</div>`).join('') || '<p class="muted">Sem registros.</p>'}</div></div>
  <div><div class="card"><h3>Vendas</h3>${ops.map(o=>`<div class="item"><span>${h(o.titulo)} · ${brl(o.valor)}</span><span class="st ${o.etapa==='Ganho'?'ok':o.etapa==='Perdido'?'no':'at'}">${o.etapa}</span></div>`).join('') || '<p class="muted">Nenhuma.</p>'}</div>
  <div class="card"><h3>Financeiro</h3>${fin.map(f=>`<div class="item"><span>${h(f.descricao)} · ${brl(f.valor)} · vence ${dtbr(f.venc)}</span><span class="st ${f.pago?'ok':f.venc<hoje()?'no':'at'}">${f.pago?'Pago':f.venc<hoje()?'Vencido':'Em aberto'}</span></div>`).join('') || '<p class="muted">Nada.</p>'}</div>
  ${c.obs?`<div class="card"><h3>Observações</h3><p style="white-space:pre-wrap;margin:0">${h(c.obs)}</p></div>`:''}</div></div>`;
- $('#ed').onclick = () => editCliente(id); $('#op').onclick = () => editOp(null, id); $('#tr').onclick = () => editTarefa(null, id); $('#fi').onclick = () => editFin(null, id, 'receber');
+ $('#ed').onclick = () => editCliente(id); $('#op').onclick = () => editOp(null, id); $('#tr').onclick = () => editTarefa(null, id); $('#fi').onclick = () => editFin(null, id, 'receber'); $('#oc').onclick = () => { location.hash = '#/orcamento/novo-' + id; };
  $('#addNota').onclick = () => { const t = $('#nota').value.trim(); if (!t) return; logAtv(id, t); salvar(); rota(); }; }
 function optsClientes(sel){ return '<option value="">— sem cliente —</option>' + D.clientes.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${h(c.nome)}</option>`).join(''); }
 
 /* ===== Funil de vendas ===== */
-function telaFunil(){ $('#app').innerHTML = `<h1>Funil de vendas</h1><p class="sub">EvoCore Pulse · clique numa venda para mudar a etapa ou o valor</p>
+function telaFunil(){ $('#app').innerHTML = `<h1>Funil de vendas</h1><p class="sub">EvoCore Pulse · clique numa venda para mudar a etapa ou o valor</p>${abasPulse('funil')}
  <div class="row" style="margin-bottom:12px"><button class="btn pri" id="nOp">+ Nova venda</button></div>
  <div class="kanban">${ETAPAS.map(e=>{ const L = D.oportunidades.filter(o=>o.etapa===e); return `<div class="col"><h4>${e}<span>${brl(L.reduce((s,o)=>s+Number(o.valor||0),0))}</span></h4>${L.map(o=>`<div class="op" data-id="${o.id}"><b>${h(o.titulo)}</b>${h(nomeCli(o.clienteId))}<div class="muted">${brl(o.valor)} · ${dias(o.atualizado.slice(0,10))} dias sem mexer</div></div>`).join('') || '<div class="muted" style="padding:6px">Vazio</div>'}</div>`; }).join('')}</div>`;
  $('#nOp').onclick = () => editOp(); document.querySelectorAll('.op').forEach(el => el.onclick = () => editOp(el.dataset.id)); }
@@ -253,6 +258,8 @@ function telaEquipe(){ const c = calc(), E = D.empresa.nome;
  ${bloco('P','Assistente de pós-venda (EvoCore Boost)','Clientes sem comprar há 60 dias ou mais', pos, 'Nenhum cliente inativo.')}
  ${bloco('S','Secretária digital','Tarefas de hoje e atrasadas', sec, 'Agenda livre hoje.')}
  </div>
+ <div class="grid g2"><div class="card agent"><div class="who"><div class="av">A</div><div><h3 style="margin:0">Atendente digital</h3><span class="muted">Respostas prontas para as perguntas de sempre</span></div></div><p>${D.respostas.length} respostas rápidas cadastradas. Copie e cole no WhatsApp em um clique.</p><a class="btn pri" href="#/respostas">Abrir respostas rápidas</a></div>
+ <div class="card agent"><div class="who"><div class="av">M</div><div><h3 style="margin:0">Marketing (EvoCore Boost)</h3><span class="muted">Campanhas por etiqueta, só para quem autorizou</span></div></div><p>${D.clientes.filter(c=>c.optin).length} contatos aceitam receber mensagens de marketing.</p><a class="btn pri" href="#/campanhas">Criar campanha</a></div></div>
  <div class="card agent"><div class="who"><div class="av">G</div><div><h3 style="margin:0">Gerente digital (EvoCore Mind)</h3><span class="muted">Inteligência artificial · usa a sua conta de IA, sem custo extra</span></div></div>
  <p>Leva um resumo dos seus números para uma IA e pede as prioridades da semana. Nenhum nome de cliente é enviado, só os totais.</p>
  <textarea id="ia" readonly style="min-height:110px">${h(resumoIA())}</textarea>
@@ -271,8 +278,8 @@ function telaRelatorios(){ const c = calc(); const porEtapa = ETAPAS.map(e => ({
  <div class="grid g4"><div class="kpi"><div class="v">${conv}%</div><div class="l">Taxa de fechamento (${ganhas} ganhas / ${perdidas} perdidas)</div></div><div class="kpi"><div class="v">${brl(c.funilValor)}</div><div class="l">Valor em negociação</div></div><div class="kpi"><div class="v">${c.paradas.length}</div><div class="l">Vendas paradas</div></div><div class="kpi"><div class="v">${c.inativos.length}</div><div class="l">Clientes inativos</div></div></div>
  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Funil por etapa (valor)</h3>${porEtapa.map(x=>`<div class="bar"><span class="t">${x.e} (${x.n})</span><span class="b"><i style="width:${x.v/maxE*100}%"></i></span><span class="n">${brl(x.v)}</span></div>`).join('')}</div>
  <div class="card"><h3>Recebido x pago nos últimos 6 meses</h3>${rec.map(x=>`<div class="bar"><span class="t">${nomeMes(x.m)} recebido</span><span class="b"><i style="width:${x.r/maxM*100}%"></i></span><span class="n">${brl(x.r)}</span></div><div class="bar"><span class="t muted">pago</span><span class="b"><i style="width:${x.p/maxM*100}%;background:var(--red)"></i></span><span class="n">${brl(x.p)}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Motivos de perda</h3>${Object.entries(motivos).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div class="item"><span>${h(m)}</span><b>${n}</b></div>`).join('') || '<p class="muted">Nenhum motivo registrado.</p>'}</div>
- <button class="btn" onclick="print()">Imprimir ou salvar em PDF</button>`; }
+ ${metaBox()}<div class="card"><h3>Motivos de perda</h3>${Object.entries(motivos).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div class="item"><span>${h(m)}</span><b>${n}</b></div>`).join('') || '<p class="muted">Nenhum motivo registrado.</p>'}</div>
+ <button class="btn" onclick="print()">Imprimir ou salvar em PDF</button>`; ligaMeta(); }
 
 /* ===== Help: diagnóstico ===== */
 function telaDiagnostico(){ const P = [['func','Quantas pessoas trabalham na empresa?',3],['atend','Horas por dia gastas respondendo clientes',2],['prop','Propostas ou orçamentos enviados por semana',10],['semRetorno','Desses, quantos ficam sem acompanhamento',4],['cobr','Cobranças feitas por mês',15],['adm','Horas por semana em tarefas administrativas',8],['hora','Quanto vale 1 hora de trabalho (R$)',30],['ticket','Valor médio de uma venda (R$)',300]];
@@ -289,17 +296,17 @@ function telaDiagnostico(){ const P = [['func','Quantas pessoas trabalham na emp
 
 /* ===== Link: dados, backup e importação ===== */
 function telaConfig(){ $('#app').innerHTML = `<h1>EvoCore Link</h1><p class="sub">Integrações, dados e backup</p>
- <div class="grid g2"><div class="card"><h3>Sua empresa</h3><label>Nome</label><input id="f_nome" value="${h(D.empresa.nome)}"><label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option ${s===D.empresa.segmento?'selected':''}>${s}</option>`).join('')}</select><button class="btn pri" id="svEmp" style="margin-top:10px">Salvar</button></div>
+ <div class="grid g2"><div class="card"><h3>Sua empresa</h3><label>Nome</label><input id="f_nome" value="${h(D.empresa.nome)}"><label>Segmento</label><select id="f_segmento">${SEGMENTOS.map(s=>`<option ${s===D.empresa.segmento?'selected':''}>${s}</option>`).join('')}</select><label>Telefone da empresa (aparece no orçamento)</label><input id="f_tel" value="${h(D.empresa.tel)}"><label>CNPJ ou CPF (opcional, aparece no orçamento)</label><input id="f_doc" value="${h(D.empresa.doc)}"><label>Aparência</label><select id="f_tema"><option value="escuro">Tema escuro</option><option value="claro" ${(D.config||{}).tema==='claro'?'selected':''}>Tema claro</option></select><button class="btn pri" id="svEmp" style="margin-top:10px">Salvar</button></div>
  <div class="card"><h3>Backup (faça toda semana)</h3><p class="muted">Seus dados ficam só neste navegador. Se limpar o navegador ou trocar de aparelho, eles somem. Guarde o arquivo de backup.</p><div class="row"><button class="btn pri" id="exp">Baixar backup</button><label class="btn" style="margin:0">Restaurar backup<input type="file" id="imp" accept=".json" hidden></label></div></div>
  <div class="card"><h3>Importar clientes de planilha</h3><p class="muted">No Excel: Arquivo → Salvar como → CSV. A primeira linha deve ter os títulos (nome, telefone, email, empresa, etiquetas).</p><label class="btn" style="margin:0">Escolher arquivo CSV<input type="file" id="csv" accept=".csv,text/csv" hidden></label><p id="csvRes" class="muted"></p></div>
  <div class="card"><h3>WhatsApp</h3><p>Funciona por link oficial do WhatsApp (wa.me): a mensagem abre pronta e você envia. <span class="st ok">Funcionando</span></p><p class="muted">Envio automático e caixa de entrada compartilhada exigem a API oficial da Meta, empresa verificada e servidor. <span class="st pl">Planejado</span></p></div>
  <div class="card"><h3>Privacidade (LGPD)</h3><p class="muted">Nada é enviado para servidor. Você pode apagar tudo a qualquer momento.</p><button class="btn dng" id="zerar">Apagar todos os dados deste aparelho</button></div>
  <div class="card"><h3>Situação das funcionalidades</h3><div id="stat"></div></div></div>`;
- const S = [['Clientes, histórico e etiquetas','ok'],['Funil de vendas e motivos de perda','ok'],['Tarefas, agenda e repetição','ok'],['Contas a receber e a pagar','ok'],['Funcionários digitais por regras','ok'],['Relatórios e diagnóstico','ok'],['Backup e importação CSV','ok'],['Gerente digital com IA (pela sua conta)','ok'],['Login com várias pessoas e aparelhos','pl'],['Atendimento automático com IA no WhatsApp','pl'],['Cobrança de assinaturas','pl']];
+ const S = [['Clientes, histórico e etiquetas','ok'],['Funil de vendas e motivos de perda','ok'],['Tarefas, agenda e repetição','ok'],['Contas a receber e a pagar','ok'],['Funcionários digitais por regras','ok'],['Relatórios e diagnóstico','ok'],['Backup e importação CSV','ok'],['Gerente digital com IA (pela sua conta)','ok'],['Produtos, serviços e orçamentos em PDF','ok'],['Respostas rápidas e campanhas por etiqueta','ok'],['Metas de vendas e busca geral','ok'],['Tema claro e escuro','ok'],['Login com várias pessoas e aparelhos','pl'],['Atendimento automático com IA no WhatsApp','pl'],['Cobrança de assinaturas','pl']];
  $('#stat').innerHTML = S.map(([n,s])=>`<div class="item"><span>${n}</span><span class="st ${s}">${s==='ok'?'Funcionando':'Planejado (exige servidor)'}</span></div>`).join('');
- $('#svEmp').onclick = () => { const f = form(['nome','segmento']); if (!f.nome) return toast('Escreva o nome'); D.empresa = f; salvar(); toast('Salvo'); };
+ $('#svEmp').onclick = () => { const f = form(['nome','segmento','tel','doc']); if (!f.nome) return toast('Escreva o nome'); D.empresa = f; D.config = Object.assign(D.config||{}, {tema:$('#f_tema').value}); salvar(); aplicaTema(); toast('Salvo'); };
  $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'})); a.download = 'evocore-backup-'+hoje()+'.json'; a.click(); };
- $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (!x.clientes) throw 0; if (!confirm('Substituir os dados atuais pelo backup?')) return; D = Object.assign(VAZIO(), x); salvar(); toast('Backup restaurado'); rota(); } catch(_) { toast('Arquivo de backup inválido'); } }; r.readAsText(f); };
+ $('#imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (!x.clientes) throw 0; if (!confirm('Substituir os dados atuais pelo backup?')) return; D = Object.assign(VAZIO(), x); salvar(); aplicaTema(); toast('Backup restaurado'); rota(); } catch(_) { toast('Arquivo de backup inválido'); } }; r.readAsText(f); };
  $('#csv').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const n = importarCSV(r.result); $('#csvRes').textContent = n.ok + ' clientes importados, ' + n.dup + ' repetidos ignorados.'; }; r.readAsText(f); };
  $('#zerar').onclick = () => { if (!confirm('Apagar TODOS os dados? Baixe um backup antes. Não dá para desfazer.')) return; D = VAZIO(); salvar(); location.hash = '#/'; rota(); }; }
 function importarCSV(txt){ const linhas = txt.replace(/\r/g,'').split('\n').filter(l=>l.trim()); if (linhas.length < 2) return {ok:0,dup:0};
@@ -312,6 +319,130 @@ function importarCSV(txt){ const linhas = txt.replace(/\r/g,'').split('\n').filt
  salvar(); return {ok,dup}; }
 function telaProdutos(){ $('#app').innerHTML = `<h1>Produtos EvoCore One</h1><div class="grid g3">${PRODUTOS.map(p=>`<div class="card"><b>${p.nome}</b><div style="color:var(--ac2);font-weight:700">${p.pt}</div><div class="muted">${p.frase}</div></div>`).join('')}</div>`; }
 
+
+/* ===== Respostas padrão por segmento (modelos de mensagem, não são dados de clientes) ===== */
+function respostasPadrao(emp, seg){ const R = [
+ ['Saudação', `Olá! Aqui é da ${emp}. Como posso te ajudar?`],
+ ['Orçamento enviado', `Olá! Acabei de te enviar o orçamento. Qualquer dúvida, é só me chamar por aqui.`],
+ ['Horário de atendimento', `Nosso horário de atendimento é de segunda a sexta, das [HORÁRIO]. Fora desse horário, respondemos assim que possível.`],
+ ['Agradecimento', `Obrigado pela preferência! Se puder, conte o que achou do nosso atendimento. Sua opinião ajuda muito.`],
+ ['Formas de pagamento', `Aceitamos [PIX, CARTÃO, DINHEIRO]. Posso te passar os dados?`]];
+ const S = {'Oficina':[['Veículo pronto','Olá! Seu veículo está pronto para retirada. Estamos te esperando.'],['Lembrete de revisão','Olá! Já está na época da próxima revisão do seu veículo. Quer agendar?']],
+  'Clínica ou consultório':[['Confirmar consulta','Olá! Passando para confirmar sua consulta em [DATA] às [HORA]. Pode confirmar, por favor?'],['Retorno','Olá! Está na hora do seu retorno. Quer agendar um horário?']],
+  'Imobiliária':[['Visita agendada','Olá! Sua visita ao imóvel está marcada para [DATA] às [HORA]. Até lá!']],
+  'Comércio e varejo':[['Produto chegou','Olá! O produto que você procurava chegou. Quer que eu separe para você?']],
+  'Prestador de serviços':[['Serviço agendado','Olá! O serviço está agendado para [DATA] às [HORA]. Qualquer mudança, me avise.']],
+  'Manutenção':[['Manutenção preventiva','Olá! Está chegando a data da manutenção preventiva. Quer agendar?']],
+  'Serviços recorrentes':[['Renovação','Olá! Seu plano renova em [DATA]. Quer manter ou ajustar algo?']]};
+ return R.concat(S[seg]||[]).map(([titulo,texto]) => ({id:uid(), titulo, texto})); }
+
+/* ===== Abas do Pulse ===== */
+function abasPulse(on){ return `<div class="tabs">${[['clientes','Clientes'],['funil','Funil de vendas'],['catalogo','Produtos e serviços'],['orcamentos','Orçamentos']].map(([k,l])=>`<a href="#/${k}" class="${k===on?'on':''}">${l}</a>`).join('')}</div>`; }
+
+/* ===== Produtos e serviços ===== */
+function telaCatalogo(){ const L = D.produtos.slice().sort((a,b)=>a.nome.localeCompare(b.nome));
+ $('#app').innerHTML = `<h1>Produtos e serviços</h1><p class="sub">EvoCore Pulse · o que você vende, com preço, para montar orçamentos rápido</p>${abasPulse('catalogo')}
+ <div class="row" style="margin-bottom:12px"><button class="btn pri" id="nP">+ Novo produto ou serviço</button></div>
+ <div class="card" style="overflow-x:auto">${L.length?`<table><tr><th>Nome</th><th>Tipo</th><th>Preço</th><th></th></tr>${L.map(p=>`<tr><td>${h(p.nome)}${p.obs?`<div class="muted">${h(p.obs)}</div>`:''}</td><td>${h(p.tipo)}</td><td>${brl(p.preco)}</td><td><button class="btn sm" data-ed="${p.id}">Editar</button></td></tr>`).join('')}</table>`:'<div class="empty">Nenhum produto ou serviço cadastrado.</div>'}</div>`;
+ $('#nP').onclick = () => editProduto(); document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editProduto(b.dataset.ed)); }
+function editProduto(id){ const p = D.produtos.find(x=>x.id===id) || {tipo:'Serviço'}; modal(`<h3>${id?'Editar':'Novo'} produto ou serviço</h3>
+ <label>Nome *</label><input id="f_nome" value="${h(p.nome)}"><div class="grid g2"><div><label>Tipo</label><select id="f_tipo">${['Serviço','Produto'].map(t=>`<option ${t===p.tipo?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Preço (R$) *</label><input id="f_preco" type="number" step="0.01" value="${h(p.preco)}"></div></div>
+ <label>Descrição</label><input id="f_obs" value="${h(p.obs)}">
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const f = form(['nome','tipo','preco','obs']); f.preco = Number(f.preco)||0; if (!f.nome) return toast('Escreva o nome'); if (id) Object.assign(p, f); else D.produtos.push(Object.assign({id:uid()}, f)); salvar(); fechar(); toast('Salvo'); rota(); };
+ if (id) $('#del').onclick = () => { if (!confirm('Excluir este item?')) return; D.produtos = D.produtos.filter(x=>x.id!==id); salvar(); fechar(); rota(); }; }
+
+/* ===== Orçamentos ===== */
+const totalOrc = o => Math.max(0, o.itens.reduce((s,i)=>s+Number(i.qtd||0)*Number(i.preco||0),0) - Number(o.desconto||0));
+const stOrc = {Rascunho:'pl', Enviado:'at', Aprovado:'ok', Recusado:'no'};
+function telaOrcamentos(){ const vazio = D.orcamentos.filter(o => o.status==='Rascunho' && !o.clienteId && !o.itens.some(i=>i.desc)); if (vazio.length) { D.orcamentos = D.orcamentos.filter(o => !vazio.includes(o)); salvar(); }
+ const L = D.orcamentos.slice().sort((a,b)=>b.numero-a.numero);
+ $('#app').innerHTML = `<h1>Orçamentos</h1><p class="sub">EvoCore Pulse · monte, imprima em PDF e envie pelo WhatsApp</p>${abasPulse('orcamentos')}
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="#/orcamento/novo">+ Novo orçamento</a></div>
+ <div class="card" style="overflow-x:auto">${L.length?`<table><tr><th>Nº</th><th>Cliente</th><th>Total</th><th>Data</th><th>Situação</th></tr>${L.map(o=>`<tr><td><a href="#/orcamento/${o.id}">${o.numero}</a></td><td>${h(nomeCli(o.clienteId))}</td><td>${brl(totalOrc(o))}</td><td>${dtbr(o.criado)}</td><td><span class="st ${stOrc[o.status]}">${o.status}</span></td></tr>`).join('')}</table>`:'<div class="empty">Nenhum orçamento ainda.</div>'}</div>`; }
+function telaOrcamento(id){ id = id || 'novo';
+ if (id.startsWith('novo')) { const o = {id:uid(), numero:(D.orcamentos.reduce((m,x)=>Math.max(m,x.numero),0)+1), clienteId:id.split('-')[1]||'', itens:[{desc:'',qtd:1,preco:0}], desconto:0, validade:new Date(Date.now()+15*864e5).toISOString().slice(0,10), status:'Rascunho', obs:'', criado:hoje()}; D.orcamentos.push(o); salvar(); location.replace('#/orcamento/'+o.id); return; }
+ const o = D.orcamentos.find(x=>x.id===id); if (!o) { location.hash = '#/orcamentos'; return; }
+ const opP = D.produtos.map(p=>`<option value="${p.id}">${h(p.nome)} (${brl(p.preco)})</option>`).join('');
+ $('#app').innerHTML = `<p><a href="#/orcamentos">← Orçamentos</a></p><h1>Orçamento nº ${o.numero}</h1><p class="sub">Situação: <span class="st ${stOrc[o.status]}">${o.status}</span></p>
+ <div class="grid g2"><div class="card"><label>Cliente</label><select id="oCli">${optsClientes(o.clienteId)}</select>
+ <h3 style="margin-top:14px">Itens</h3><div id="itens"></div>
+ <div class="row" style="margin-top:8px">${D.produtos.length?`<select id="addP" style="flex:1"><option value="">+ Adicionar do catálogo…</option>${opP}</select>`:''}<button class="btn sm" id="addL">+ Linha em branco</button></div>
+ <div class="grid g2"><div><label>Desconto (R$)</label><input id="oDesc" type="number" step="0.01" value="${h(o.desconto)}"></div><div><label>Válido até</label><input id="oVal" type="date" value="${h(o.validade)}"></div></div>
+ <label>Observações (prazo, forma de pagamento…)</label><textarea id="oObs">${h(o.obs)}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="oSv">Salvar</button><button class="btn" id="oPdf">Imprimir / PDF</button><button class="btn" id="oZap">Enviar no WhatsApp</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" id="oEnv">Marcar enviado</button><button class="btn sm" id="oApr">Cliente aprovou</button><button class="btn sm" id="oRec">Cliente recusou</button><button class="btn sm dng" id="oDel">Excluir</button></div></div>
+ <div id="prev"></div></div>`;
+ const itensDiv = () => { $('#itens').innerHTML = o.itens.map((i,k)=>`<div class="row" style="margin:6px 0"><input data-k="${k}" data-c="desc" value="${h(i.desc)}" placeholder="Descrição" style="flex:3;min-width:140px"><input data-k="${k}" data-c="qtd" type="number" step="0.01" value="${h(i.qtd)}" style="flex:1;min-width:60px" title="Quantidade"><input data-k="${k}" data-c="preco" type="number" step="0.01" value="${h(i.preco)}" style="flex:1;min-width:80px" title="Preço unitário"><button class="btn sm dng" data-rm="${k}">x</button></div>`).join('');
+  document.querySelectorAll('#itens input').forEach(el => el.oninput = () => { const i = o.itens[el.dataset.k]; i[el.dataset.c] = el.dataset.c==='desc' ? el.value : Number(el.value)||0; prev(); });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { o.itens.splice(Number(b.dataset.rm),1); itensDiv(); prev(); }); };
+ const ler = () => { o.clienteId = $('#oCli').value; o.desconto = Number($('#oDesc').value)||0; o.validade = $('#oVal').value; o.obs = $('#oObs').value; };
+ const prev = () => { ler(); const c = cli(o.clienteId)||{}; const E = D.empresa;
+  $('#prev').innerHTML = `<div class="doc"><h2>${h(E.nome)}</h2><div style="color:#555;font-size:13px">${h(E.tel)} ${E.doc?'· '+h(E.doc):''}</div><hr><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><b>Orçamento nº ${o.numero}</b><span>Data: ${dtbr(o.criado)} · Válido até ${dtbr(o.validade)}</span></div>
+  <p><b>Cliente:</b> ${h(c.nome||'—')} ${c.tel?'· '+h(c.tel):''}</p>
+  <table><tr><th>Descrição</th><th>Qtd</th><th>Unitário</th><th>Total</th></tr>${o.itens.filter(i=>i.desc).map(i=>`<tr><td>${h(i.desc)}</td><td>${i.qtd}</td><td>${brl(i.preco)}</td><td>${brl(i.qtd*i.preco)}</td></tr>`).join('')}</table>
+  ${o.desconto?`<p style="text-align:right">Desconto: ${brl(o.desconto)}</p>`:''}<p style="text-align:right;font-size:18px"><b>Total: ${brl(totalOrc(o))}</b></p>${o.obs?`<p style="white-space:pre-wrap">${h(o.obs)}</p>`:''}</div>`; };
+ itensDiv(); prev();
+ ['oCli','oDesc','oVal','oObs'].forEach(k => $('#'+k).oninput = prev);
+ if ($('#addP')) $('#addP').onchange = e => { const p = D.produtos.find(x=>x.id===e.target.value); if (!p) return; o.itens = o.itens.filter(i=>i.desc); o.itens.push({desc:p.nome, qtd:1, preco:p.preco}); e.target.value=''; itensDiv(); prev(); };
+ $('#addL').onclick = () => { o.itens.push({desc:'',qtd:1,preco:0}); itensDiv(); };
+ const gravar = msg => { ler(); o.itens = o.itens.filter(i=>i.desc); if (!o.itens.length) o.itens = [{desc:'',qtd:1,preco:0}]; salvar(); if (msg) toast(msg); };
+ $('#oSv').onclick = () => { gravar('Orçamento salvo'); };
+ $('#oPdf').onclick = () => { gravar(); document.body.classList.add('pdoc'); print(); document.body.classList.remove('pdoc'); };
+ $('#oZap').onclick = () => { gravar(); const c = cli(o.clienteId)||{}; if (!c.tel) return toast('O cliente não tem telefone');
+  const txt = `Olá, ${(c.nome||'').split(' ')[0]}! Segue o orçamento nº ${o.numero} da ${D.empresa.nome}:\n` + o.itens.filter(i=>i.desc).map(i=>`- ${i.desc}: ${i.qtd} x ${brl(i.preco)}`).join('\n') + (o.desconto?`\nDesconto: ${brl(o.desconto)}`:'') + `\nTotal: ${brl(totalOrc(o))}\nVálido até ${dtbr(o.validade)}.` + (o.obs?`\n${o.obs}`:'');
+  if (o.status==='Rascunho') o.status = 'Enviado'; logAtv(o.clienteId, `Orçamento nº ${o.numero} enviado (${brl(totalOrc(o))})`, 'orcamento'); salvar(); window.open(zap(c.tel, txt), '_blank', 'noopener'); rota(); };
+ $('#oEnv').onclick = () => { gravar(); o.status = 'Enviado'; logAtv(o.clienteId, `Orçamento nº ${o.numero} enviado`, 'orcamento'); salvar(); rota(); };
+ $('#oRec').onclick = () => { gravar(); o.status = 'Recusado'; logAtv(o.clienteId, `Orçamento nº ${o.numero} recusado`, 'orcamento'); salvar(); rota(); };
+ $('#oApr').onclick = () => { gravar(); if (o.status==='Aprovado') return toast('Já está aprovado'); if (!o.clienteId) return toast('Escolha o cliente antes');
+  o.status = 'Aprovado'; const agora = new Date().toISOString(), tot = totalOrc(o);
+  D.oportunidades.push({id:uid(), clienteId:o.clienteId, titulo:`Orçamento nº ${o.numero}`, valor:tot, etapa:'Ganho', atualizado:agora, ganhoEm:agora, criado:hoje()});
+  if (confirm('Criar a conta a receber deste orçamento, vencendo em 7 dias?')) D.financeiro.push({id:uid(), tipo:'receber', descricao:`Orçamento nº ${o.numero}`, valor:tot, venc:new Date(Date.now()+7*864e5).toISOString().slice(0,10), pago:false, clienteId:o.clienteId, categoria:'Vendas'});
+  logAtv(o.clienteId, `Orçamento nº ${o.numero} aprovado (${brl(tot)})`, 'orcamento'); salvar(); toast('Aprovado: venda registrada'); rota(); };
+ $('#oDel').onclick = () => { if (!confirm('Excluir este orçamento?')) return; D.orcamentos = D.orcamentos.filter(x=>x.id!==o.id); salvar(); location.hash = '#/orcamentos'; }; }
+
+/* ===== Atendente digital: respostas rápidas ===== */
+function telaRespostas(){ if (!D.respostas.length && D.empresa.nome) { D.respostas = respostasPadrao(D.empresa.nome, D.empresa.segmento); salvar(); }
+ $('#app').innerHTML = `<p><a href="#/equipe">← Equipe digital</a></p><h1>Respostas rápidas</h1><p class="sub">Atendente digital · copie e cole no WhatsApp. Troque o que está entre [COLCHETES].</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn pri" id="nR">+ Nova resposta</button></div>
+ <div class="grid g2">${D.respostas.map(r=>`<div class="card"><h3>${h(r.titulo)}</h3><p style="white-space:pre-wrap;margin:0 0 10px">${h(r.texto)}</p><div class="row"><button class="btn sm pri" data-cp="${r.id}">Copiar</button><button class="btn sm" data-ed="${r.id}">Editar</button></div></div>`).join('') || '<div class="empty">Nenhuma resposta.</div>'}</div>`;
+ $('#nR').onclick = () => editResposta();
+ document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => editResposta(b.dataset.ed));
+ document.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => { const r = D.respostas.find(x=>x.id===b.dataset.cp); try { await navigator.clipboard.writeText(r.texto); } catch(e) {} toast('Copiado'); }); }
+function editResposta(id){ const r = D.respostas.find(x=>x.id===id) || {}; modal(`<h3>${id?'Editar':'Nova'} resposta</h3><label>Título *</label><input id="f_titulo" value="${h(r.titulo)}"><label>Texto *</label><textarea id="f_texto" style="min-height:120px">${h(r.texto)}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ok">Salvar</button><button class="btn" onclick="fechar()">Cancelar</button>${id?'<button class="btn dng" id="del">Excluir</button>':''}</div>`);
+ $('#ok').onclick = () => { const f = form(['titulo','texto']); if (!f.titulo || !f.texto) return toast('Preencha título e texto'); if (id) Object.assign(r, f); else D.respostas.push(Object.assign({id:uid()}, f)); salvar(); fechar(); rota(); };
+ if (id) $('#del').onclick = () => { D.respostas = D.respostas.filter(x=>x.id!==id); salvar(); fechar(); rota(); }; }
+
+/* ===== EvoCore Boost: campanhas ===== */
+function telaCampanhas(){ const tags = [...new Set(D.clientes.flatMap(c=>String(c.tags||'').split(',').map(t=>t.trim()).filter(Boolean)))].sort();
+ $('#app').innerHTML = `<p><a href="#/equipe">← Equipe digital</a></p><h1>Campanhas</h1><p class="sub">EvoCore Boost · Marketing e crescimento. Só aparecem contatos que aceitaram receber marketing (LGPD).</p>
+ <div class="grid g2"><div class="card"><label>Quem recebe</label><select id="cTag"><option value="">Todos que autorizaram</option>${tags.map(t=>`<option>${h(t)}</option>`).join('')}</select>
+ <label>Mensagem (use {nome} para o primeiro nome)</label><textarea id="cMsg" style="min-height:120px">Olá, {nome}! Aqui é da ${h(D.empresa.nome)}. </textarea>
+ <p class="muted">Cada contato abre no seu WhatsApp para você enviar um por um. Isso evita bloqueio do número por envio em massa.</p></div>
+ <div class="card"><h3>Contatos <span class="muted" id="cN"></span></h3><div id="cList"></div></div></div>`;
+ const lista = () => { const tag = $('#cTag').value, msg = $('#cMsg').value; const L = D.clientes.filter(c => c.optin && c.tel && (!tag || String(c.tags||'').split(',').map(t=>t.trim()).includes(tag)));
+  $('#cN').textContent = '(' + L.length + ')';
+  $('#cList').innerHTML = L.map(c => { const txt = msg.replace(/\{nome\}/g, c.nome.split(' ')[0]); return `<div class="item"><span>${h(c.nome)}</span><a class="btn sm pri" target="_blank" rel="noopener" data-c="${c.id}" href="${zap(c.tel, txt)}">Abrir WhatsApp</a></div>`; }).join('') || '<p class="muted">Nenhum contato autorizado com telefone. Marque "Aceita receber mensagens de marketing" no cadastro do cliente.</p>';
+  document.querySelectorAll('#cList [data-c]').forEach(a => a.addEventListener('click', () => { logAtv(a.dataset.c, 'Campanha enviada pelo WhatsApp', 'campanha'); salvar(); a.textContent = 'Aberto ✓'; })); };
+ $('#cTag').onchange = lista; $('#cMsg').oninput = lista; lista(); }
+
+/* ===== Metas de vendas ===== */
+function metaBox(){ const m = hoje().slice(0,7); const meta = Number((D.metas||{})[m]||0);
+ const vendido = D.oportunidades.filter(o => o.etapa==='Ganho' && (o.ganhoEm||o.atualizado||'').slice(0,7)===m).reduce((s,o)=>s+Number(o.valor||0),0);
+ const pct = meta ? Math.min(100, Math.round(vendido/meta*100)) : 0;
+ return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Meta de vendas do mês</h3><span class="row"><input id="metaV" type="number" step="0.01" value="${meta||''}" placeholder="Defina a meta (R$)" style="width:170px"><button class="btn sm" id="metaS">Salvar meta</button></span></div>
+ ${meta?`<div class="bar"><span class="t">${brl(vendido)}</span><span class="b"><i style="width:${pct}%"></i></span><span class="n">${pct}% de ${brl(meta)}</span></div>`:`<p class="muted" style="margin:8px 0 0">Vendido no mês: ${brl(vendido)}. Defina uma meta para acompanhar.</p>`}</div>`; }
+function ligaMeta(){ const b = $('#metaS'); if (b) b.onclick = () => { D.metas = D.metas || {}; D.metas[hoje().slice(0,7)] = Number($('#metaV').value)||0; salvar(); toast('Meta salva'); rota(); }; }
+
+/* ===== Busca geral ===== */
+function telaBusca(q){ q = decodeURIComponent(q||'').toLowerCase(); const tem = (...v) => v.join(' ').toLowerCase().includes(q);
+ const C = D.clientes.filter(c=>tem(c.nome,c.tel,c.email,c.empresa,c.tags,c.obs)), P = D.produtos.filter(p=>tem(p.nome,p.obs)), O = D.orcamentos.filter(o=>tem(o.numero,nomeCli(o.clienteId),o.obs,o.itens.map(i=>i.desc).join(' '))), V = D.oportunidades.filter(o=>tem(o.titulo,nomeCli(o.clienteId)));
+ const sec = (t, L, f) => `<div class="card"><h3>${t} (${L.length})</h3>${L.map(f).join('') || '<p class="muted">Nada encontrado.</p>'}</div>`;
+ $('#app').innerHTML = `<h1>Busca: "${h(q)}"</h1><div class="grid g2">${sec('Clientes', C, c=>`<div class="item"><a href="#/cliente/${c.id}">${h(c.nome)}</a><span class="muted">${h(c.tel)}</span></div>`)}${sec('Vendas', V, o=>`<div class="item"><span>${h(o.titulo)} · ${h(nomeCli(o.clienteId))}</span><span class="st ${o.etapa==='Ganho'?'ok':o.etapa==='Perdido'?'no':'at'}">${o.etapa}</span></div>`)}${sec('Orçamentos', O, o=>`<div class="item"><a href="#/orcamento/${o.id}">Nº ${o.numero} · ${h(nomeCli(o.clienteId))}</a><span>${brl(totalOrc(o))}</span></div>`)}${sec('Produtos e serviços', P, p=>`<div class="item"><span>${h(p.nome)}</span><span>${brl(p.preco)}</span></div>`)}</div>`; }
+
+function aplicaTema(){ document.body.classList.toggle('claro', (D.config||{}).tema === 'claro'); }
+aplicaTema();
 rota();
 </script>
 </body>
