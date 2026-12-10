@@ -1,0 +1,116 @@
+{
+ "atualizado": "2026-12-10",
+ "aviso": "Informação geral para orientar o empresário, não é consultoria jurídica. A convenção ou o acordo coletivo do seu sindicato e o seu contador têm a palavra final.",
+ "pendente": [
+  {"t": "PEC do ajuste fiscal em votação no Senado (10/12/2026)", "d": "O texto do relator muda a regra da 2ª folga: ela deixaria de ser descanso remunerado e passaria a ser um 'dia útil não trabalhado'. Trabalho nesse dia pagaria hora extra (mínimo 50%), não em dobro, e uma lei comum poderia mexer nos limites de jornada. A votação foi suspensa. Ainda precisa de 2 turnos no Senado e 2 na Câmara. Até lá, NADA muda: vale a Emenda 141.", "fonte": "O Tempo, 10/12/2026"},
+  {"t": "Liminar do STF (ADIs 8.041 e 8.042) ainda precisa ser confirmada pelo plenário", "d": "Ela manteve 16/12/2026 como início. Se o plenário mudar algo, as regras de transição podem mudar.", "fonte": "Liminar de 12/11/2026"},
+  {"t": "Regras especiais ainda sem lei própria", "d": "O STF deu 180 dias ao Congresso para regular regimes diferenciados e medidas para micro e pequenas empresas. Enquanto isso, valem as regras gerais para todos.", "fonte": "Liminar de 12/11/2026 e EC 141, art. 5º"}
+ ],
+ "prazos": [
+  {"data": "2026-12-15", "t": "Último dia das regras antigas", "d": "Ainda valem 44 horas e 1 folga. Último dia para fechar acordo ou aditivo com o sindicato sobre como distribuir as 42 horas."},
+  {"data": "2026-12-16", "t": "Começa a escala 5x2", "d": "Máximo de 42 horas por semana e 2 dias de descanso remunerado. Cláusulas da convenção que forem contra a Emenda perdem o efeito. Divisor da hora passa a 210."},
+  {"data": "2027-03-16", "t": "Fim dos 90 dias de renegociação", "d": "Prazo dado pelo STF para empresa e sindicato renegociarem contrapartidas das convenções. Sem acordo, nenhum lado pode mudar sozinho o que já estava combinado."},
+  {"data": "2027-12-16", "t": "Jornada final de 40 horas", "d": "Máximo de 40 horas por semana e 8 por dia. Divisor da hora passa a 200. Acabam as regras de transição."}
+ ],
+ "regras": [
+  "2 dias de descanso por semana, cada um de 24 horas seguidas, um deles de preferência no domingo. As folgas podem ser seguidas ou separadas.",
+  "Salário e piso não podem ser reduzidos. Para mensalista, os 2 dias de descanso já estão dentro do salário.",
+  "Limite de 8 horas por dia. Na transição (16/12/2026 a 15/12/2027), convenção ou acordo coletivo pode aumentar o limite diário para encaixar as 42 horas.",
+  "Sem acordo ou convenção até 15/12/2026: a liminar do STF permite distribuir as 42 horas em 5 dias de até 8h24, sem pagar hora extra pelos 24 minutos, até 15/12/2027.",
+  "Folgas fora do padrão só com convenção ou acordo coletivo: média de 2 folgas por semana no mês e, no máximo, 6 dias seguidos de trabalho.",
+  "Hora extra: adicional mínimo de 50%. Folga dada depois do 7º dia seguido de trabalho deve ser paga em dobro (OJ 410 do TST).",
+  "Novo valor da hora: salário ÷ 210 (42 h) e, a partir de 16/12/2027, ÷ 200 (40 h). Se a convenção já tinha um divisor menor, vale o mais favorável ao empregado.",
+  "Quem já trabalha menos de 40 horas não tem redução de horas, mas passa a ter a 2ª folga remunerada.",
+  "Ficam fora das regras de horas (mas mantêm as 2 folgas): quem tem curso superior e ganha 2,5 vezes o teto do INSS ou mais (cerca de R$ 21.188,88 em 2026).",
+  "Banco de horas: compensação no mesmo mês pode ser por acordo individual; até 6 meses, acordo individual escrito; até 1 ano, só com negociação coletiva.",
+  "Controle de ponto confiável é obrigatório na prática: numa ação trabalhista, quem prova a jornada é a empresa.",
+  "Férias não podem começar nos 2 dias antes de feriado ou de dia de descanso."
+ ],
+ "fontes": "Emenda Constitucional 141/2026; Decreto 13.173/2026; Portarias MTE 2.041/2026 e 2.141/2026; liminar do STF nas ADIs 8.041 e 8.042 (12/11/2026); Agência Senado; Agência Brasil.",
+ "setores": [
+  {"id": "comercio", "nome": "Comércio (lojas, supermercados, atacado, shopping)", "sindicato": "Sindicato dos Comerciários (empregados) e Sindicato do Comércio Varejista ou Atacadista (empresas) da sua cidade",
+   "atencao": ["No comércio, a folga deve cair no domingo pelo menos 1 vez a cada 3 semanas (Lei 10.101/2000).", "Abrir em domingo e feriado depende da convenção coletiva e da lei do município.", "Vários sindicatos já fecharam aditivos: em São Paulo (capital), 42 horas, escalas 5x2 e 4x3 e banco de horas a partir de 16/12; em Porto Alegre, 2 folgas desde 1º/12 e 40 horas em 2027.", "Dezembro é o mês de mais venda: planeje a escala do Natal antes de 16/12."],
+   "fazer": [
+    {"o": "Conferir se o seu sindicato já assinou aditivo da Emenda 141", "como": "Ligue ou mande mensagem ao sindicato patronal e peça a cópia do aditivo.", "com": "Botão 'Mensagem para o sindicato', aqui embaixo"},
+    {"o": "Montar a escala com rodízio de domingo", "como": "Garanta 2 folgas por semana e 1 domingo de folga a cada 3 semanas para cada pessoa.", "com": "Gerador de escala desta página"},
+    {"o": "Cobrir horário de pico sem hora extra", "como": "Use os horários de pouco movimento para encaixar as folgas e reforce sexta, sábado e véspera de data comemorativa.", "com": "Campos 'horas sem movimento' do planejador"},
+    {"o": "Atualizar o ponto e a folha", "como": "Peça ao contador o divisor 210, o novo valor da hora e da hora extra.", "com": "Botão 'Mensagem para o contador'"}]},
+  {"id": "alimentacao", "nome": "Bares, restaurantes, padarias e lanchonetes", "sindicato": "Sindicato dos Trabalhadores em Hotéis, Bares e Restaurantes (ou de Panificação) e o sindicato patronal do setor (SindRio, Sindhorb, Sindipan etc. conforme a cidade)",
+   "atencao": ["Funcionamento à noite, em fim de semana e feriado é comum: o domingo de folga é preferencial, não obrigatório toda semana, mas a regra da convenção vale.", "Muitos usam 12x36 ou escalas mistas: a média do mês não pode passar do limite semanal.", "Gorjeta e adicional noturno continuam com as regras da convenção.", "Intervalo para refeição continua obrigatório."],
+   "fazer": [
+    {"o": "Ler as cláusulas de jornada e folga da convenção", "como": "Procure: escala, folga, domingo, 12x36, banco de horas, compensação.", "com": "Link 'Encontrar a convenção do seu sindicato'"},
+    {"o": "Separar picos e vales de movimento por dia e horário", "como": "Coloque as folgas nos dias mais fracos (em geral segunda e terça).", "com": "Planejador desta página"},
+    {"o": "Rever a escala de 12x36, se usar", "como": "Some as horas do mês: na média, até 42 horas por semana; o que passar vira compensação ou hora extra conforme a convenção.", "com": "Contador"},
+    {"o": "Avisar a equipe da nova escala", "como": "Mostre a escala com pelo menos 1 semana de antecedência e peça ciência por escrito.", "com": "Mensagem pronta para a equipe"}]},
+  {"id": "saude", "nome": "Saúde (hospitais, clínicas, laboratórios, farmácias)", "sindicato": "Sindicato dos Empregados em Estabelecimentos de Saúde (ou dos Farmacêuticos/Enfermeiros) e o sindicato patronal de hospitais/clínicas (SINDHOSP, federações estaduais etc.)",
+   "atencao": ["Escala 12x36 é muito comum: pelo Decreto 13.173, se a média mensal passar do limite semanal, é preciso compensar ou pagar hora extra, conforme a convenção.", "Serviço contínuo permite revezamento; a folga deve cair no domingo de preferência pelo menos 1 vez a cada 4 semanas.", "Algumas profissões têm piso e jornada próprios por lei ou convenção (ex.: enfermagem): o mais favorável ao empregado prevalece.", "Plantões extras precisam de controle rigoroso de ponto."],
+   "fazer": [
+    {"o": "Calcular a média mensal de cada escala (12x36, 6x1, plantões)", "como": "Horas do mês ÷ semanas do mês. Até 42 h por semana a partir de 16/12/2026; até 40 h a partir de 16/12/2027.", "com": "Contador ou RH"},
+    {"o": "Confirmar com o sindicato a cláusula de compensação", "como": "A Portaria 2.141 exige que o acordo defina a média de 2 folgas a cada 7 dias no ciclo e o máximo de folgas que podem ser adiadas.", "com": "Botão 'Mensagem para o sindicato'"},
+    {"o": "Rever a cobertura mínima por setor e turno", "como": "Garanta o número mínimo de profissionais em cada plantão antes de soltar as folgas.", "com": "Gerador de escala"},
+    {"o": "Reforçar o controle de ponto", "como": "Registre entrada, saída e intervalos de todos os plantões, inclusive os extras.", "com": "Sistema de ponto da empresa"}]},
+  {"id": "industria", "nome": "Indústria e fábricas (inclusive turnos)", "sindicato": "Sindicato dos Metalúrgicos, Químicos, da Alimentação, do Vestuário etc. (conforme a sua atividade) e o sindicato patronal da indústria (ligado à federação das indústrias do estado)",
+   "atencao": ["Turno ininterrupto de revezamento: jornada de 6 horas por dia, salvo convenção ou acordo diferente; no mês, média do limite semanal e 2 folgas (Decreto, art. 2º).", "Escalas como 4x2, 5x1 e 6x2 precisam ser recalculadas pela média do mês.", "Cláusulas antigas que fixam divisor 220 estão em dúvida: confirme com o advogado ou contador.", "Paradas de máquina e manutenção podem virar janela para as folgas."],
+   "fazer": [
+    {"o": "Recalcular cada escala de turno pela média do mês", "como": "Liste as escalas atuais e veja quais passam de 42 h por semana na média.", "com": "RH e contador"},
+    {"o": "Negociar acordo coletivo da empresa (ACT), se precisar de escala especial", "como": "Sem acordo coletivo, a regra é 5x2 com 2 folgas na semana.", "com": "Botão 'Mensagem para o sindicato'"},
+    {"o": "Rever produtividade por linha", "como": "Meça hora parada, retrabalho e setup: é onde se recupera a hora perdida.", "com": "Campos de horas perdidas do planejador"},
+    {"o": "Atualizar o eSocial e a folha", "como": "Novo horário contratual e divisor 210.", "com": "Contador"}]},
+  {"id": "vigilancia", "nome": "Vigilância, portaria e segurança", "sindicato": "Sindicato dos Vigilantes (ou dos Porteiros e Vigias) e o sindicato das empresas de segurança privada do estado",
+   "atencao": ["12x36 é o regime mais comum e depende da convenção: a média do mês deve respeitar o limite semanal.", "Postos que não podem ficar descobertos exigem folguista ou rodízio.", "Contratos com órgãos públicos: a redução só vale depois do aditivo do contrato, em até 180 dias (liminar do STF).", "Adicional de risco e noturno continuam."],
+   "fazer": [
+    {"o": "Calcular quantos vigilantes cada posto precisa no 5x2 ou 12x36", "como": "Horas do posto por semana ÷ horas por pessoa (42) = número mínimo de pessoas.", "com": "Planejador desta página"},
+    {"o": "Pedir o reequilíbrio dos contratos com clientes", "como": "Se o custo subir, peça o aditivo antes de assumir a diferença.", "com": "Mensagem ao cliente (contratante)"},
+    {"o": "Confirmar a cláusula 12x36 com o sindicato", "como": "Peça a cópia atualizada da convenção ou do aditivo da Emenda 141.", "com": "Botão 'Mensagem para o sindicato'"}]},
+  {"id": "terceirizacao", "nome": "Limpeza, conservação e terceirização de mão de obra", "sindicato": "Sindicato dos Trabalhadores em Asseio e Conservação (Siemaco etc.) e o sindicato das empresas de asseio e conservação do estado",
+   "atencao": ["O custo extra costuma cair no contrato com o tomador do serviço: renegocie antes de 16/12.", "Contratos com órgãos públicos: redução só após aditivo que preserve o equilíbrio do contrato (até 180 dias, pela liminar do STF).", "Postos de 6 dias por semana precisam de folguista para dar a 2ª folga."],
+   "fazer": [
+    {"o": "Listar cada posto e as horas que o cliente exige", "como": "Compare com 42 h por pessoa e veja onde faltará gente.", "com": "Planejador desta página"},
+    {"o": "Enviar pedido de reequilíbrio ou aditivo a cada cliente", "como": "Mostre o novo custo por posto calculado pelo planejador.", "com": "Resultado do planejador"},
+    {"o": "Conferir a convenção e o aditivo da Emenda 141", "como": "Peça ao sindicato patronal a versão atualizada.", "com": "Botão 'Mensagem para o sindicato'"}]},
+  {"id": "transporte", "nome": "Transporte e logística (motoristas, entregas, armazéns)", "sindicato": "Sindicato dos Rodoviários ou dos Condutores (empregados) e o sindicato das empresas de transporte de cargas ou de passageiros",
+   "atencao": ["Motoristas profissionais têm regras próprias de jornada, espera e descanso (Lei 13.103/2015): elas continuam e se somam às 2 folgas.", "Viagens longas e escalas de revezamento precisam fechar a média do mês.", "Armazém e logística seguem a regra geral de 42 h e 5x2."],
+   "fazer": [
+    {"o": "Rever as rotas e escalas de cada motorista", "como": "Some direção, espera e carga por semana e confira o limite de 42 h na média.", "com": "Controle de jornada do motorista (obrigatório)"},
+    {"o": "Confirmar com o sindicato as regras de compensação em viagem", "como": "Pergunte como ficam as folgas acumuladas em viagens longas.", "com": "Botão 'Mensagem para o sindicato'"},
+    {"o": "Ajustar o frete se o custo subir", "como": "Use o custo por hora do planejador para revisar a tabela.", "com": "Resultado do planejador"}]},
+  {"id": "educacao", "nome": "Escolas, cursos e educação", "sindicato": "Sindicato dos Professores (SINPRO etc.) e Sindicato dos Auxiliares de Administração Escolar (empregados); sindicato das escolas particulares ou de cursos livres (empresas)",
+   "atencao": ["Professores costumam ter jornada por hora-aula e regras próprias na convenção; muitos já trabalham menos de 40 h: não há redução, mas ganham a 2ª folga remunerada.", "Funcionários administrativos (secretaria, limpeza, cantina) seguem a regra geral: 42 h e 5x2.", "Aulas aos sábados precisam caber no limite e nas 2 folgas."],
+   "fazer": [
+    {"o": "Separar professores e administrativos", "como": "Confira a carga semanal de cada um e quem trabalha sábado.", "com": "Planejador desta página"},
+    {"o": "Ler a convenção dos professores e a dos auxiliares", "como": "São convenções diferentes; veja cláusulas de jornada, hora-aula e descanso.", "com": "Link 'Encontrar a convenção do seu sindicato'"},
+    {"o": "Rever a grade de sábado", "como": "Garanta 2 folgas para quem dá aula ou trabalha no sábado.", "com": "Gerador de escala"}]},
+  {"id": "escritorio", "nome": "Escritórios, serviços e tecnologia", "sindicato": "Sindicato da sua categoria (comerciários, empregados em serviços, processamento de dados etc.) e o sindicato patronal correspondente",
+   "atencao": ["Quem já trabalha de segunda a sexta, 8 horas por dia, já está em 40 h: a mudança é pequena.", "Quem trabalha sábado meio período precisa sair do sábado ou reduzir a semana para 42 h.", "Profissionais com curso superior e salário de 2,5 tetos do INSS ou mais ficam fora do controle de horas, mas mantêm as 2 folgas."],
+   "fazer": [
+    {"o": "Verificar quem trabalha sábado", "como": "Tire o sábado ou distribua as 42 h em 5 dias (até 8h24 sem acordo, na transição).", "com": "Planejador desta página"},
+    {"o": "Ajustar banco de horas", "como": "Compensação no mês: acordo individual; até 6 meses: acordo escrito; até 1 ano: só com o sindicato.", "com": "Contador"},
+    {"o": "Automatizar tarefas repetitivas", "como": "Use a equipe digital e as automações da EvoCore para recuperar as horas.", "com": "Equipe enxuta e Diagnóstico"}]},
+  {"id": "construcao", "nome": "Construção civil", "sindicato": "Sindicato dos Trabalhadores na Construção Civil (Sintracon etc.) e o Sinduscon (empresas) do seu estado",
+   "atencao": ["Muitas obras trabalham 44 h de segunda a sexta com compensação do sábado: agora o limite é 42 h.", "Prazos de obra e contratos podem precisar de revisão.", "Segurança do trabalho: jornadas maiores por dia aumentam o risco; respeite os intervalos."],
+   "fazer": [
+    {"o": "Recalcular o horário diário da obra", "como": "42 h em 5 dias = 8h24 por dia (sem acordo, permitido pela liminar até 15/12/2027).", "com": "Planejador desta página"},
+    {"o": "Rever o cronograma e o orçamento das obras em andamento", "como": "Calcule as horas a menos por semana e o impacto no prazo.", "com": "Resultado do planejador"},
+    {"o": "Confirmar a convenção do Sinduscon", "como": "Peça o aditivo da Emenda 141.", "com": "Botão 'Mensagem para o sindicato'"}]},
+  {"id": "rural", "nome": "Rural e agronegócio", "sindicato": "Sindicato dos Trabalhadores Rurais (STR) e o Sindicato Rural (produtores) do município",
+   "atencao": ["O Decreto 13.173 inclui os trabalhadores rurais na nova regra.", "Safra e colheita têm picos: a compensação na média do mês só vale com convenção ou acordo coletivo.", "Ainda não há regra específica detalhada para o rural: siga a regra geral."],
+   "fazer": [
+    {"o": "Planejar a escala da safra com 2 folgas", "como": "Use rodízio e, se precisar de compensação no mês, negocie com o sindicato.", "com": "Gerador de escala"},
+    {"o": "Conferir contratos de safra", "como": "Atualize horário e controle de jornada.", "com": "Contador"}]},
+  {"id": "domestico", "nome": "Empregado(a) doméstico(a)", "sindicato": "Sindicato dos Trabalhadores Domésticos do seu estado (nem toda região tem convenção)",
+   "atencao": ["A nova regra vale também para domésticos (Decreto, art. 1º).", "Quem trabalha 8 horas de segunda a sexta não muda nada.", "Quem trabalha sábado ou passa de 42 h precisa reorganizar, pagar hora extra ou combinar compensação.", "Ajuste o horário no eSocial Doméstico."],
+   "fazer": [
+    {"o": "Rever o horário combinado", "como": "Até 42 h por semana e 2 folgas a partir de 16/12/2026.", "com": "Contrato de trabalho"},
+    {"o": "Atualizar o eSocial Doméstico", "como": "Altere a jornada contratual e confira o valor da hora (salário ÷ 210).", "com": "Portal eSocial"}]},
+  {"id": "especial", "nome": "Categorias com jornada especial por lei (bancários, telemarketing, telefonia, jornalistas, cinema, minas)", "sindicato": "O sindicato da categoria (ex.: Sindicato dos Bancários) e o sindicato patronal correspondente",
+   "atencao": ["Essas categorias já têm jornada menor (em geral 6 horas por dia): não há redução de horas, mas passam a ter 2 folgas remuneradas.", "Regras próprias (art. 224, 227, 234, 293 e 303 da CLT) continuam valendo.", "O STF deu 180 dias para o Congresso regular os regimes diferenciados: acompanhe."],
+   "fazer": [
+    {"o": "Confirmar que todos têm 2 folgas por semana", "como": "Quem trabalha sábado precisa de nova escala.", "com": "Gerador de escala"},
+    {"o": "Acompanhar a regulamentação dos regimes especiais", "como": "A EvoCore avisa aqui quando sair.", "com": "Esta página"}]},
+  {"id": "beleza", "nome": "Salões de beleza, academias e serviços pessoais", "sindicato": "Sindicato dos Empregados em Institutos de Beleza ou de Academias e o sindicato patronal correspondente",
+   "atencao": ["Funcionamento aos sábados e à noite é comum: as 2 folgas precisam caber na agenda.", "Profissional-parceiro (Lei 13.352/2016) não é empregado CLT; recepção e equipe CLT seguem a nova regra.", "Comissões continuam; o valor da hora muda com o divisor 210."],
+   "fazer": [
+    {"o": "Montar escala de rodízio no sábado", "como": "Cada pessoa folga um sábado e ganha folga em dia fraco (segunda ou terça).", "com": "Gerador de escala"},
+    {"o": "Confirmar a convenção do setor", "como": "Peça o aditivo da Emenda 141 ao sindicato.", "com": "Botão 'Mensagem para o sindicato'"}]}
+ ]
+}
