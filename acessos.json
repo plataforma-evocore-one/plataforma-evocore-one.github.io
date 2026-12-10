@@ -1,0 +1,33 @@
+{
+ "sal": "y2gn5rhsjvwh58d2",
+ "empresas": [
+  {
+   "id": "evolucao-centro-tecnologico-ed",
+   "nome": "Evoluçao Centro Tecnológico Educacional",
+   "status": "ativo",
+   "mods": [
+    "pulse",
+    "team",
+    "flow",
+    "money",
+    "boost",
+    "vision",
+    "enxuta",
+    "5x2",
+    "help",
+    "tlt"
+   ],
+   "usuarios": [
+    {
+     "login": "evo",
+     "nome": "João Moura",
+     "h": "18025b5dec61a8a8d67f55c2d19c4d8bfd146d591c5bc3ed5d12c8a7b09b1aac"
+    }
+   ]
+  }
+ ],
+ "adapt": {
+  "arquivo": [],
+  "ativo": []
+ }
+}
