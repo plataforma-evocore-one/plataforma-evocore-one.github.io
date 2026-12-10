@@ -12,14 +12,15 @@ const PODE = {
 const HUMANO = [['pede','A pessoa pedir para falar com alguém'],['naosabe','Não souber a resposta'],['reclama','A pessoa estiver chateada ou reclamando'],['dinheiro','For assunto de preço especial, desconto ou cancelamento'],['lei','For caso trabalhista específico (demissão, processo)']];
 
 function padrao(){ return {
- eva:{nome:'Eva', tom:'simpatico', voz:'pronta', ligado:false, pode:['chat','wa','duvidas','5x2','ensina','anota','agenda','recebe'], saud:'Olá! Eu sou a Eva, assistente virtual da [EMPRESA]. Posso te ajudar com dúvidas, agendar um horário ou chamar alguém da equipe. Como posso ajudar?'},
- evo:{nome:'Evo', tom:'direto', voz:'clonada', ligado:false, pode:['retorno','segue','proposta','prazos','resumo','wa','liga'], saud:'Oi, tudo bem? Aqui é o Evo, assistente virtual da [EMPRESA]. Estou retornando o seu contato. Você tem um minutinho?'},
+ eva:{nome:'Eva', tom:'simpatico', voz:'dona', ligado:false, pode:['chat','wa','duvidas','5x2','ensina','anota','agenda','recebe'], saud:'Olá! Eu sou a Eva, assistente virtual da [EMPRESA]. Posso te ajudar com dúvidas, agendar um horário ou chamar alguém da equipe. Como posso ajudar?'},
+ evo:{nome:'Evo', tom:'direto', voz:'dono', ligado:false, pode:['retorno','segue','proposta','prazos','resumo','wa','liga'], saud:'Oi, tudo bem? Aqui é o Evo, assistente virtual da [EMPRESA]. Estou retornando o seu contato. Você tem um minutinho?'},
  humano:['pede','naosabe','reclama','dinheiro','lei'], horario:'Segunda a sexta, das 8h às 18h',
  base:'Quanto custa? | Durante o lançamento o teste é gratuito. Depois há planos por módulo, avisados antes.\nComo funciona? | É uma plataforma no navegador que organiza clientes, vendas, cobranças e a adaptação à escala 5x2.\nPrecisa instalar? | Não. Abre no navegador do computador ou do celular.'
 }; }
-function ler(){ try { const x = JSON.parse(localStorage.getItem(K)||'null'); if (x && x.eva && x.evo) return Object.assign(padrao(), x); } catch(e){} return padrao(); }
+function ler(){ try { const x = JSON.parse(localStorage.getItem(K)||'null'); if (x && x.eva && x.evo) { ['eva','evo'].forEach(q => { if (!VOZ[x[q].voz]) x[q].voz = q==='eva'?'dona':'dono'; }); return Object.assign(padrao(), x); } } catch(e){} return padrao(); }
 function grava(C){ try { localStorage.setItem(K, JSON.stringify(C)); } catch(e){} }
 
+const VOZ = {dona:'Voz clonada da dona', dono:'Voz clonada do dono'};
 const TOM = {simpatico:'simpático e acolhedor, frases curtas', formal:'educado e formal', direto:'direto e objetivo, sem enrolar'};
 
 function instrucoes(C, q, emp){
@@ -81,7 +82,7 @@ function responde(C, q, txt, emp, ctx){
 
 const ETAPAS = [
  ['💬','Conversar por chat com IA','Grátis','Criar uma chave gratuita de IA e colar na plataforma. Eles passam a responder sozinhos no chat, usando o que você configurou acima.','Pronto para ativar'],
- ['🎙️','Vozes: a sua voz (Evo) e uma voz feminina pronta (Eva)','Pago, plano pequeno','Gravar uns minutos lendo um texto, num serviço de voz (ex.: ElevenLabs). Só a sua própria voz pode ser clonada.','Ativar no 1º cliente'],
+ ['🎙️','Vozes clonadas: a do dono (Evo) e a da dona (Eva)','Pago, plano pequeno','O dono e a dona gravam, cada um, alguns minutos lendo um texto num serviço de voz (ex.: ElevenLabs). Só com a autorização de cada um.','Ativar no 1º cliente'],
  ['📱','Áudios no WhatsApp','Junto com o WhatsApp integrado','Usa o WhatsApp integrado que já está pronto. Eles mandam respostas em áudio, com as vozes.','Ativar no 1º cliente'],
  ['☎️','Eva atendendo ligações','Número pago por mês + minutos','Contratar um número de telefone e ligar à Eva. Ela atende, responde e passa para você quando precisar.','Ativar no 1º cliente'],
  ['📞','Evo fazendo ligações de retorno','Minutos','Só para quem pediu contato ou já é cliente. Ligação de venda para desconhecidos exige o prefixo 0303 (regra da Anatel) e não está incluída.','Depois da Eva']
@@ -99,7 +100,7 @@ function tela(alvo, emp){
    <div>
     <label>Nome</label><input id="fn_nome" value="${h(f.nome)}">
     <label>Jeito de falar</label><select id="fn_tom">${Object.keys(TOM).map(k=>`<option value="${k}" ${f.tom===k?'selected':''}>${k==='simpatico'?'Simpático':k==='formal'?'Formal':'Direto'}</option>`).join('')}</select>
-    <label>Voz</label><select id="fn_voz"><option value="clonada" ${f.voz==='clonada'?'selected':''}>Minha voz clonada (só a do dono)</option><option value="pronta" ${f.voz==='pronta'?'selected':''}>Voz pronta do serviço de voz</option></select>
+    <label>Voz (clonada)</label><select id="fn_voz">${Object.keys(VOZ).map(k=>`<option value="${k}" ${f.voz===k?'selected':''}>${VOZ[k]}</option>`).join('')}</select><p class="muted" style="margin:4px 0 0">🎙️ A Eva fala com a <b>voz clonada da dona</b> e o Evo com a <b>voz clonada do dono</b>. Cada um grava alguns minutos lendo um texto. Só pode clonar a voz da própria pessoa, com a autorização dela.</p>
     <label>Como começa a conversa (sempre dizendo que é assistente virtual)</label><textarea id="fn_saud" rows="3">${h(f.saud)}</textarea>
     <label>O que ${h(f.nome)} pode fazer</label>${P.map(p=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" data-fp="${p[0]}" ${f.pode.includes(p[0])?'checked':''} style="width:auto">${h(p[1])}</label>`).join('')}
    </div>
