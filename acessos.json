@@ -37,5 +37,14 @@
    "i": "/frGVvWYl0SNdlrm",
    "c": "9Ab/ENWSLtIjCL6GF5sDVqa41XIirMflqzXt1MuG2gwU66+uQKQi"
   }
+ },
+ "chat": {
+  "url": "https://rofzivmmrkbwkqdiioqd.supabase.co",
+  "key": "sb_publishable_XR3aS_KixxHaB9k_QB7CBQ_H874skXu",
+  "d": {
+   "i": "IexFpuv8EulTcozK",
+   "c": "FAS8p2dg4SjkMa1c45/6+/v2v+gebeIHDU33uCOFJTYz0z/xk5e5fmCYgAv4XWyk4CKL1EfuVrLiQxHuPag4lJeSVp2jhtWhU+c/Mv5ziq/3WeMx"
+  },
+  "pub": "c1b851201ee2d6f16c45d727410db76aa81af02d0432d4c1677c9ca198db4ab2"
  }
 }
