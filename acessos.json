@@ -21,7 +21,7 @@
     {
      "login": "evo",
      "nome": "João Moura",
-     "h": "18025b5dec61a8a8d67f55c2d19c4d8bfd146d591c5bc3ed5d12c8a7b09b1aac"
+     "h": "fa089bcdce240b46ae9be2761bcd7b3341de45d7df3c2e561147e7e279cef827"
     }
    ]
   }
@@ -29,5 +29,13 @@
  "adapt": {
   "arquivo": [],
   "ativo": []
+ },
+ "dono": {
+  "login": "joao",
+  "w": {
+   "s": "pny2-97khejek-jv92",
+   "i": "/frGVvWYl0SNdlrm",
+   "c": "9Ab/ENWSLtIjCL6GF5sDVqa41XIirMflqzXt1MuG2gwU66+uQKQi"
+  }
  }
 }
