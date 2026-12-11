@@ -1,4 +1,4 @@
-/* EvoCore One · Funcionários digitais Eva e Evo (semi-prontos) · João Daniel F. Moura */
+/* EvoCore One · Colaboradores digitais Eva e Evo (semi-prontos) · João Daniel F. Moura */
 (function(){
 'use strict';
 const K = 'evocore_func_v1';
